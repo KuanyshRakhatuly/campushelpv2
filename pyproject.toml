@@ -26,6 +26,7 @@ ignore = ["S101", "S311", "DJ001", "DJ012"]
 "core/seed_data.py" = ["E501"]
 "scripts/*" = ["S310", "S603", "S607"]
 "ai/*" = ["S310", "E501"]
+"pm/*" = ["E501", "S310", "S603", "S607"]
 
 [tool.coverage.run]
 source = ["."]

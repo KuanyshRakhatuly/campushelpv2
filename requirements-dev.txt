@@ -4,3 +4,4 @@ pytest-django>=4.9
 pytest-cov>=5
 ruff>=0.8
 polib>=1.2
+numpy>=2.1  # тест Монте-Карло (tests/test_pm.py)

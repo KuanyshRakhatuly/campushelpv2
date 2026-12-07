@@ -1,0 +1,63 @@
+# ИИ-ассистент PM (ЛЗ 13): по пятницам выгружает данные из GitHub, считает факты кодом,
+# просит LLM написать резюме, автоматически сверяет числа с фактами и публикует отчёт как issue.
+# LLM по умолчанию — открытая модель в Ollama прямо на раннере (бесплатно, данные не уходят третьим лицам).
+# Внешний API (Groq / Gemini): задать vars.LLM_BASE_URL, vars.LLM_MODEL и secret LLM_API_KEY.
+name: PM status report
+
+on:
+  schedule:
+    - cron: "17 12 * * 5" # пятница 12:17 UTC = 17:17 по Астане (UTC+5)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Длина отчётного периода, дней"
+        default: "7"
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+  deployments: read
+  pull-requests: read
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL || 'qwen2.5:1.5b' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt -r requirements-pm.txt
+      - name: Local LLM — Ollama в Docker (если внешний API не настроен)
+        if: vars.LLM_BASE_URL == ''
+        run: |
+          docker run -d --name ollama -p 11434:11434 ollama/ollama:0.40.21
+          for i in $(seq 1 30); do curl -fsS http://localhost:11434/api/version && break; sleep 2; done
+          docker exec ollama ollama pull "$LLM_MODEL"
+          echo "LLM_BASE_URL=http://localhost:11434/v1" >> "$GITHUB_ENV"
+      - name: Export GitHub data
+        run: python -m pm.export_github "$GITHUB_REPOSITORY"
+      - name: Ensure label exists
+        run: gh label create status-report --color 0E8A16 --description "Еженедельный статус-отчёт (бот)" --force
+      - name: Build, verify and post report
+        run: |
+          python -m pm.status_bot --snapshot "pm/data/github/${GITHUB_REPOSITORY/\//_}" \
+            --days "${{ inputs.days || '7' }}" --post-issue "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pm-status-${{ github.run_id }}
+          path: |
+            reports/status/
+            docs/13-ai-assistant/verification-log.csv
+            pm/data/github/
