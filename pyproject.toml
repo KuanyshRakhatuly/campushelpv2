@@ -1,0 +1,35 @@
+[project]
+name = "campushelp"
+version = "0.3.0"
+description = "CampusHelp — единое окно поддержки студентов (учебный проект курса «Управление ИТ-проектами»)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "--strict-markers -m \"not e2e\""
+markers = ["e2e: браузерные тесты (Playwright), нужен pip install playwright"]
+filterwarnings = ["ignore:No directory at:UserWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["migrations", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DJ"]
+ignore = ["S101", "S311", "DJ001", "DJ012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "E501"]
+"core/seed_data.py" = ["E501"]
+"scripts/*" = ["S310", "S603", "S607"]
+"ai/*" = ["S310"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "*/migrations/*", "scripts/*", "ai/*", "pm/*", "manage.py", "config/asgi.py", "config/wsgi.py"]
+
+[tool.coverage.report]
+skip_empty = true

@@ -129,7 +129,9 @@ def classify_llm(
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    request = urllib.request.Request(
+    if not base_url.startswith(("http://", "https://")):
+        raise ValueError("AI_BASE_URL must be http(s)")
+    request = urllib.request.Request(  # noqa: S310 — схема проверена выше
         base_url.rstrip("/") + "/chat/completions",
         data=json.dumps(payload).encode(),
         headers=headers,

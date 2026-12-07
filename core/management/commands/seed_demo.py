@@ -33,22 +33,33 @@ class Command(BaseCommand):
         depts = {}
         for code, ru, kk, en, icon, loc, hours, email, desc in d.DEPARTMENTS:
             depts[code], _ = Department.objects.update_or_create(
-                code=code, defaults=dict(name=ru, name_kk=kk, name_en=en, icon=icon, location=loc, working_hours=hours, email=email, description=desc)
+                code=code,
+                defaults=dict(name=ru, name_kk=kk, name_en=en, icon=icon, location=loc, working_hours=hours, email=email, description=desc),
             )
         cats = {}
         for dept, code, ru, kk, en, sla, frt, kw in d.CATEGORIES:
             cats[code], _ = Category.objects.update_or_create(
-                code=code, defaults=dict(department=depts[dept], name=ru, name_kk=kk, name_en=en, sla_hours=sla, first_response_hours=frt, keywords=kw)
+                code=code,
+                defaults=dict(
+                    department=depts[dept], name=ru, name_kk=kk, name_en=en, sla_hours=sla, first_response_hours=frt, keywords=kw
+                ),
             )
 
         users = {}
-        admin, created = User.objects.get_or_create(username="admin", defaults=dict(first_name="Админ", last_name="Системы", role=User.Role.ADMIN, is_staff=True, is_superuser=True))
+        admin, created = User.objects.get_or_create(
+            username="admin", defaults=dict(first_name="Админ", last_name="Системы", role=User.Role.ADMIN, is_staff=True, is_superuser=True)
+        )
         if created:
             admin.set_password(d.DEMO_PASSWORD)
             admin.save()
         users["admin"] = admin
         for username, first, last, dept, _admin in d.STAFF:
-            u, created = User.objects.get_or_create(username=username, defaults=dict(first_name=first, last_name=last, role=User.Role.STAFF, department=depts[dept], email=f"{username}@campus.example.kz"))
+            u, created = User.objects.get_or_create(
+                username=username,
+                defaults=dict(
+                    first_name=first, last_name=last, role=User.Role.STAFF, department=depts[dept], email=f"{username}@campus.example.kz"
+                ),
+            )
             if created:
                 u.set_password(d.DEMO_PASSWORD)
                 u.save()
@@ -56,7 +67,15 @@ class Command(BaseCommand):
         for username, first, last, faculty, group, course, sid in d.STUDENTS:
             u, created = User.objects.get_or_create(
                 username=username,
-                defaults=dict(first_name=first, last_name=last, faculty=faculty, study_group=group, course_year=course, student_id=sid, email=f"{username}@stud.campus.example.kz"),
+                defaults=dict(
+                    first_name=first,
+                    last_name=last,
+                    faculty=faculty,
+                    study_group=group,
+                    course_year=course,
+                    student_id=sid,
+                    email=f"{username}@stud.campus.example.kz",
+                ),
             )
             if created:
                 u.set_password(d.DEMO_PASSWORD)
@@ -71,8 +90,16 @@ class Command(BaseCommand):
                 created_at = now - timedelta(hours=hours_ago)
                 # Подсказку считаем настоящим базовым классификатором — метрика точности на демо-стенде честная.
                 pred = classify_baseline(f"{subject}\n{desc}", specs)
-                t = Ticket.objects.create(author=users[author], category=cat, subject=subject, description=desc, priority=priority,
-                                          suggested_category=cats.get(pred.code), suggestion_source=pred.source, suggestion_confidence=pred.confidence)
+                t = Ticket.objects.create(
+                    author=users[author],
+                    category=cat,
+                    subject=subject,
+                    description=desc,
+                    priority=priority,
+                    suggested_category=cats.get(pred.code),
+                    suggestion_source=pred.source,
+                    suggestion_confidence=pred.confidence,
+                )
                 staff = cat.department.members.first()
                 fields = dict(created_at=created_at, status=status, assignee=staff if status != "new" else None)
                 fields["due_at"] = created_at + timedelta(hours=cat.sla_hours * Ticket.PRIORITY_SLA_FACTOR[priority])
@@ -92,11 +119,15 @@ class Command(BaseCommand):
                 TicketEvent.objects.filter(pk=ev.pk).update(created_at=created_at)
 
         for slug, title, lang, dept, summary, body, tags in d.ARTICLES:
-            Article.objects.update_or_create(slug=slug, defaults=dict(title=title, language=lang, department=depts[dept], summary=summary, body=body, tags=tags))
+            Article.objects.update_or_create(
+                slug=slug, defaults=dict(title=title, language=lang, department=depts[dept], summary=summary, body=body, tags=tags)
+            )
 
         sections = {}
         for slug, ru, kk, en, desc, icon, order in d.SECTIONS:
-            sections[slug], _ = Section.objects.update_or_create(slug=slug, defaults=dict(name=ru, name_kk=kk, name_en=en, description=desc, icon=icon, order=order))
+            sections[slug], _ = Section.objects.update_or_create(
+                slug=slug, defaults=dict(name=ru, name_kk=kk, name_en=en, description=desc, icon=icon, order=order)
+            )
         if not Topic.objects.exists():
             for sec, author, title, body, replies in d.TOPICS:
                 topic = Topic.objects.create(section=sections[sec], author=users[author], title=title, body=body)
@@ -105,7 +136,9 @@ class Command(BaseCommand):
 
         if not Announcement.objects.exists():
             for title, body, aud, aud_val, dept, pinned in d.ANNOUNCEMENTS:
-                Announcement.objects.create(title=title, body=body, audience=aud, audience_value=aud_val, department=depts[dept], is_pinned=pinned, author=admin)
+                Announcement.objects.create(
+                    title=title, body=body, audience=aud, audience_value=aud_val, department=depts[dept], is_pinned=pinned, author=admin
+                )
 
         for dept, title, body in d.CANNED:
             CannedResponse.objects.get_or_create(department=depts[dept], title=title, defaults={"body": body})

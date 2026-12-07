@@ -1,0 +1,67 @@
+# CD: после зелёного CI на main собираем образ, публикуем в GHCR и (если задан хук) выкатываем на демо-стенд.
+# Каждый запуск job с `environment: demo` GitHub записывает как Deployment —
+# по ним pm/dora_metrics.py считает Deployment Frequency, Lead Time и Change Failure Rate (ЛЗ 10).
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    environment:
+      name: demo
+      url: ${{ vars.DEMO_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Image name (GHCR требует нижний регистр)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.event.workflow_run.head_sha || github.sha }}
+            ${{ env.IMAGE }}:latest
+      - name: Trigger deploy hook (Render/Railway/свой сервер), если настроен
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "DEPLOY_HOOK_URL не задан — образ опубликован, выкатка на стенд пропущена."
+          else
+            curl -fsS -X POST "$DEPLOY_HOOK_URL" > /dev/null
+          fi
+      - name: Post-deploy smoke
+        env:
+          DEMO_URL: ${{ vars.DEMO_URL }}
+        run: |
+          if [ -z "$DEMO_URL" ]; then echo "DEMO_URL не задан — пропуск."; exit 0; fi
+          for i in $(seq 1 30); do
+            curl -fsS "$DEMO_URL/healthz" && exit 0
+            sleep 10
+          done
+          echo "::error::Стенд не ответил на /healthz после деплоя"; exit 1

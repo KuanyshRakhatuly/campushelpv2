@@ -213,6 +213,9 @@ class TicketMessage(models.Model):
     class Meta:
         ordering = ["created_at"]
 
+    def __str__(self) -> str:
+        return f"{self.ticket_id}: {self.body[:40]}"
+
 
 def validate_attachment(file):
     ext = Path(file.name).suffix.lower().lstrip(".")
@@ -233,6 +236,9 @@ class Attachment(models.Model):
     file = models.FileField(upload_to=attachment_path, validators=[validate_attachment])
     original_name = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return self.original_name
 
 
 class TicketEvent(models.Model):
@@ -256,6 +262,9 @@ class TicketEvent(models.Model):
 
     class Meta:
         ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.kind}: {self.old_value} → {self.new_value}"
 
     @property
     def kind_display(self):

@@ -13,6 +13,9 @@ class Conversation(models.Model):
     class Meta:
         ordering = ["-updated_at"]
 
+    def __str__(self) -> str:
+        return f"Conversation {self.pk}"
+
     def get_absolute_url(self) -> str:
         return reverse("messaging:conversation", args=[self.pk])
 
@@ -37,3 +40,6 @@ class Message(models.Model):
 
     class Meta:
         ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return self.body[:60]

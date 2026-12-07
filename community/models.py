@@ -63,6 +63,9 @@ class Post(models.Model):
     class Meta:
         ordering = ["created_at"]
 
+    def __str__(self) -> str:
+        return self.body[:60]
+
 
 class Report(models.Model):
     """Жалоба на сообщение — для модерации сообщества."""
@@ -78,3 +81,6 @@ class Report(models.Model):
         ordering = ["-created_at"]
         verbose_name = _("Жалоба")
         verbose_name_plural = _("Жалобы")
+
+    def __str__(self) -> str:
+        return self.reason

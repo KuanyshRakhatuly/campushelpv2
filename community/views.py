@@ -12,16 +12,19 @@ from core.models import Notification
 from .forms import PostForm, TopicForm
 from .models import Post, Report, Section, Topic
 
+TOPIC_ORDER = ("-is_pinned", "-last_activity_at")
+
 
 def _visible_topics(user):
-    qs = Topic.objects.select_related("author", "section")
+    # Явный order_by: с Django 3.1 Meta.ordering не применяется к запросам с GROUP BY (annotate(Count)).
+    qs = Topic.objects.select_related("author", "section").order_by(*TOPIC_ORDER)
     return qs if user.is_service_staff else qs.filter(is_hidden=False)
 
 
 def index(request):
     sections = Section.objects.annotate(
         topic_count=Count("topics", filter=Q(topics__is_hidden=False)), last=Max("topics__last_activity_at")
-    )
+    ).order_by("order", "name")
     latest = _visible_topics(request.user).annotate(reply_count=Count("posts"))[:8]
     return render(request, "community/index.html", {"sections": sections, "latest": latest})
 

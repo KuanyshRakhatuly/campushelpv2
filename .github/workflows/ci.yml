@@ -1,0 +1,154 @@
+# CI CampusHelp: линт → тесты с покрытием → e2e в браузере → секреты/уязвимости → сборка образа + SBOM.
+# Действия закреплены по SHA коммита (защита цепочки поставок, ср. инцидент tj-actions/changed-files,
+# CVE-2025-30066). Комментарий с версией нужен Dependabot для обновлений.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13"
+  # Trivy ставится бинарником с проверкой SHA-256, а не через aquasecurity/trivy-action:
+  # 19–20.03.2026 теги этого action были перезаписаны вредоносным кодом (CVE-2026-33634).
+  TRIVY_VERSION: "0.76.2"
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+
+jobs:
+  lint-test:
+    name: Lint + unit/integration tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff (lint + format)
+        run: |
+          ruff check . --output-format=github
+          ruff format --check .
+      - name: Migrations are committed
+        run: python manage.py makemigrations --check --dry-run
+      - name: Django deploy checks (prod settings)
+        env:
+          DJANGO_DEBUG: "0"
+          DJANGO_SECRET_KEY: ci-only-${{ github.run_id }}-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGH
+          DJANGO_ALLOWED_HOSTS: localhost
+        run: python manage.py check --deploy
+      - name: Tests + coverage (порог 80%)
+        run: pytest --cov --cov-report=term --cov-report=xml --cov-fail-under=80 --junitxml=junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            coverage.xml
+            junit.xml
+
+  e2e:
+    name: E2E (Playwright, Chromium)
+    needs: lint-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: pytest -m e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: test-results/
+
+  security:
+    name: Secrets + dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks сканирует всю историю коммитов
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: pip-audit (OSV)
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --vulnerability-service osv --strict
+      - name: Install Trivy (pinned + checksum)
+        run: |
+          curl -sSLf -o /tmp/trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  /tmp/trivy.tgz" | sha256sum -c -
+          sudo tar -xzf /tmp/trivy.tgz -C /usr/local/bin trivy
+      - name: Trivy fs (зависимости, секреты, Dockerfile)
+        run: |
+          trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --format table --output trivy-fs.txt .
+          cat trivy-fs.txt
+          trivy fs --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 --quiet .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trivy-fs-report
+          path: trivy-fs.txt
+
+  docker:
+    name: Docker image + smoke + SBOM
+    needs: lint-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t campushelp:ci .
+      - name: Container smoke (/healthz)
+        run: |
+          docker run -d --name app -p 8000:8000 \
+            -e DJANGO_DEBUG=0 -e DJANGO_SECRET_KEY="ci-only-${{ github.run_id }}-0123456789abcdefghijklmnopqrstuvwxyz" \
+            -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 -e DJANGO_SECURE_SSL_REDIRECT=0 -e DJANGO_SECURE_COOKIES=0 \
+            -e SQLITE_PATH=/app/data/ci.sqlite3 campushelp:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/healthz && exit 0
+            sleep 2
+          done
+          docker logs app; exit 1
+      - name: Install Trivy (pinned + checksum)
+        run: |
+          curl -sSLf -o /tmp/trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  /tmp/trivy.tgz" | sha256sum -c -
+          sudo tar -xzf /tmp/trivy.tgz -C /usr/local/bin trivy
+      - name: Trivy image (отчёт; ОС-пакеты без фикса не валят сборку)
+        run: trivy image --ignore-unfixed --severity HIGH,CRITICAL --format table --output trivy-image.txt campushelp:ci && cat trivy-image.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trivy-image-report
+          path: trivy-image.txt
+      - name: SBOM (Syft, SPDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: campushelp:ci
+          format: spdx-json
+          artifact-name: campushelp-sbom.spdx.json

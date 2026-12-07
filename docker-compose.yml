@@ -1,0 +1,57 @@
+# Локальный демо-стенд CampusHelp (бесплатно, без облака).
+#   docker compose up -d --build
+#   docker compose exec web python manage.py seed_demo
+# Мониторинг (Uptime Kuma, ЛЗ 11): docker compose --profile monitoring up -d → http://localhost:3001
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: campushelp
+      POSTGRES_USER: campushelp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campushelp"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-demo-secret-change-me-0123456789abcdefghijklmnopqrstuvwxyz}
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,web"
+      DJANGO_SECURE_SSL_REDIRECT: "0"
+      DJANGO_SECURE_COOKIES: "0"  # демо по http://localhost; за HTTPS-прокси убрать
+      DJANGO_CSRF_TRUSTED_ORIGINS: "http://localhost:8000,http://127.0.0.1:8000"
+      DEMO_MODE: "1"
+      POSTGRES_DB: campushelp
+      POSTGRES_USER: campushelp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+      POSTGRES_HOST: db
+      # ИИ-классификатор: baseline по умолчанию. Для Ollama на хосте:
+      # AI_PROVIDER: openai_compatible
+      # AI_BASE_URL: http://host.docker.internal:11434/v1
+      # AI_MODEL: qwen2.5:3b
+      AI_PROVIDER: ${AI_PROVIDER:-baseline}
+    volumes:
+      - media:/app/media
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    profiles: ["monitoring"]
+    ports:
+      - "3001:3001"
+    volumes:
+      - kuma:/app/data
+
+volumes:
+  pgdata:
+  media:
+  kuma:

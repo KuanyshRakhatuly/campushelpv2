@@ -31,7 +31,13 @@ def article_list(request):
     return render(
         request,
         "knowledge/list.html",
-        {"articles": articles, "q": q, "department": dept, "departments": Department.objects.all(), "popular": Article.objects.filter(is_published=True).order_by("-views")[:5]},
+        {
+            "articles": articles,
+            "q": q,
+            "department": dept,
+            "departments": Department.objects.all(),
+            "popular": Article.objects.filter(is_published=True).order_by("-views")[:5],
+        },
     )
 
 

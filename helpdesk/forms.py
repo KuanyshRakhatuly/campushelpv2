@@ -48,10 +48,14 @@ class StaffUpdateForm(forms.Form):
         super().__init__(*args, **kwargs)
         from accounts.models import User
 
-        self.fields["assignee"].queryset = User.objects.filter(department=ticket.department, is_active=True) if ticket else User.objects.none()
+        self.fields["assignee"].queryset = (
+            User.objects.filter(department=ticket.department, is_active=True) if ticket else User.objects.none()
+        )
         self.fields["assignee"].label_from_instance = lambda u: u.display_name
 
 
 class RatingForm(forms.Form):
-    rating = forms.TypedChoiceField(label=_("Оценка"), coerce=int, choices=[(i, "★" * i) for i in range(5, 0, -1)], widget=forms.RadioSelect)
+    rating = forms.TypedChoiceField(
+        label=_("Оценка"), coerce=int, choices=[(i, "★" * i) for i in range(5, 0, -1)], widget=forms.RadioSelect
+    )
     rating_comment = forms.CharField(label=_("Комментарий"), max_length=500, required=False)

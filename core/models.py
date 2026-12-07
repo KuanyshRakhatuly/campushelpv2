@@ -14,8 +14,12 @@ class Announcement(models.Model):
     title = models.CharField(_("Заголовок"), max_length=200)
     body = models.TextField(_("Текст"))
     audience = models.CharField(_("Аудитория"), max_length=16, choices=Audience.choices, default=Audience.ALL)
-    audience_value = models.CharField(_("Значение аудитории"), max_length=120, blank=True, help_text=_("Название факультета, группы или номер курса"))
-    department = models.ForeignKey("helpdesk.Department", on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("От подразделения"))
+    audience_value = models.CharField(
+        _("Значение аудитории"), max_length=120, blank=True, help_text=_("Название факультета, группы или номер курса")
+    )
+    department = models.ForeignKey(
+        "helpdesk.Department", on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("От подразделения")
+    )
     is_pinned = models.BooleanField(_("Закреплено"), default=False)
     published_at = models.DateTimeField(_("Опубликовано"), default=timezone.now)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
@@ -52,6 +56,9 @@ class Notification(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return self.text
 
     @classmethod
     def send(cls, user, text, url=""):

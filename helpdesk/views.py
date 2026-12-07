@@ -76,7 +76,11 @@ def ticket_create(request):
             suggested_category=suggested,
         )
         _save_attachment(ticket, request.user, data.get("attachment"))
-        messages.success(request, _("Обращение %(number)s создано. Срок ответа — до %(due)s.") % {"number": ticket.number, "due": timezone.localtime(ticket.due_at).strftime("%d.%m.%Y %H:%M")})
+        messages.success(
+            request,
+            _("Обращение %(number)s создано. Срок ответа — до %(due)s.")
+            % {"number": ticket.number, "due": timezone.localtime(ticket.due_at).strftime("%d.%m.%Y %H:%M")},
+        )
         return redirect(ticket)
     return render(request, "helpdesk/create.html", {"form": form, "departments": Department.objects.prefetch_related("categories")})
 
@@ -100,7 +104,9 @@ def ticket_detail(request, number):
         "thread": thread,
         "reply_form": reply_form,
         "staff_form": staff_form,
-        "rating_form": RatingForm() if ticket.author == user and ticket.status in {Ticket.Status.RESOLVED, Ticket.Status.CLOSED} and not ticket.rating else None,
+        "rating_form": RatingForm()
+        if ticket.author == user and ticket.status in {Ticket.Status.RESOLVED, Ticket.Status.CLOSED} and not ticket.rating
+        else None,
         "events": ticket.events.select_related("actor") if is_staff else None,
         "attachments": ticket.attachments.all(),
         "canned": CannedResponse.objects.filter(department=ticket.department) if is_staff else None,
@@ -151,7 +157,11 @@ def ticket_staff_update(request, number):
         messages.error(request, _("Такой переход статуса недопустим."))
         return redirect(ticket)
     messages.success(request, _("Изменения сохранены."))
-    if ticket.department_id != request.user.department_id and not request.user.role == request.user.Role.ADMIN and not request.user.is_superuser:
+    if (
+        ticket.department_id != request.user.department_id
+        and not request.user.role == request.user.Role.ADMIN
+        and not request.user.is_superuser
+    ):
         return redirect("helpdesk:list")
     return redirect(ticket)
 
@@ -204,7 +214,11 @@ def classify_api(request):
 
 
 def services_catalog(request):
-    departments = Department.objects.prefetch_related("categories").annotate(open_count=Count("tickets", filter=~Q(tickets__status__in=["resolved", "closed"])))
+    departments = (
+        Department.objects.prefetch_related("categories")
+        .annotate(open_count=Count("tickets", filter=~Q(tickets__status__in=["resolved", "closed"])))
+        .order_by("name")
+    )
     return render(request, "helpdesk/catalog.html", {"departments": departments})
 
 

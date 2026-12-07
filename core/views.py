@@ -6,6 +6,7 @@ from django.db import connection
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
@@ -37,7 +38,11 @@ def home(request):
             urgent=tickets.open().order_by("due_at")[:6],
         )
     else:
-        ctx.update(my_open=tickets.open()[:5], my_open_count=tickets.open().count(), my_resolved_count=tickets.filter(status__in=["resolved", "closed"]).count())
+        ctx.update(
+            my_open=tickets.open()[:5],
+            my_open_count=tickets.open().count(),
+            my_resolved_count=tickets.filter(status__in=["resolved", "closed"]).count(),
+        )
     return render(request, "core/home.html", ctx)
 
 
@@ -64,18 +69,24 @@ def notifications(request):
     return render(request, "core/notifications.html", {"items": items})
 
 
+def _safe_next(request, url, fallback):
+    """Редирект только на свой сайт: отсекает //evil.com, /\\evil.com, https://evil.com (open redirect)."""
+    if url and url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        return url
+    return fallback
+
+
 @require_POST
 def notifications_read(request):
     request.user.notifications.filter(is_read=False).update(is_read=True)
-    return redirect(request.POST.get("next") or "core:notifications")
+    return redirect(_safe_next(request, request.POST.get("next"), "core:notifications"))
 
 
 def notification_open(request, pk):
     note = get_object_or_404(Notification, pk=pk, user=request.user)
     note.is_read = True
     note.save(update_fields=["is_read"])
-    url = note.url if note.url.startswith("/") and not note.url.startswith("//") else "/"
-    return redirect(url)
+    return redirect(_safe_next(request, note.url, "/"))
 
 
 def search(request):

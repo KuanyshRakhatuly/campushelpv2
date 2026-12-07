@@ -1,0 +1,2 @@
+# pip-audit 2026-12-07T21:41Z, service=pypi (api.osv.dev недоступен из песочницы)
+No known vulnerabilities found
