@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Объявления" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Объявления" %}</h1>{% if user.is_service_staff %}<a class="btn" href="{% url 'core:announcement_create' %}">{% translate "Новое объявление" %}</a>{% endif %}</div>
+{% for a in page %}
+<article class="card">
+  <div class="row"><h2 style="margin:0">{% if a.is_pinned %}📌 {% endif %}{{ a.title }}</h2><span class="meta">{{ a.published_at|date:"d.m.Y H:i" }}</span></div>
+  <div class="meta" style="margin-bottom:.5rem">{% if a.department %}{{ a.department.localized_name }} · {% endif %}{{ a.get_audience_display }}{% if a.audience_value %}: {{ a.audience_value }}{% endif %}</div>
+  <div class="article-body">{{ a.body }}</div>
+</article>
+{% empty %}<div class="card empty"><span class="big">📢</span>{% translate "Пока нет объявлений." %}</div>{% endfor %}
+{% include "includes/pagination.html" %}
+{% endblock %}

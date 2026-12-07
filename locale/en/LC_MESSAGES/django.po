@@ -1,0 +1,955 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: CampusHelp\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Нет доступа к этой странице."
+msgstr "You don't have access to this page."
+
+msgid "Страница не найдена."
+msgstr "Page not found."
+
+msgid "Что-то пошло не так. Мы уже знаем об ошибке."
+msgstr "Something went wrong. We already know about the error."
+
+msgid "На главную"
+msgstr "Go to home page"
+
+msgid "Люди"
+msgstr "People"
+
+msgid "Имя, группа или факультет"
+msgstr "Name, group or faculty"
+
+msgid "Поиск"
+msgstr "Search"
+
+msgid "Найти"
+msgstr "Find"
+
+msgid "Написать"
+msgstr "Message"
+
+msgid "Никого не найдено."
+msgstr "No one found."
+
+msgid "Вход"
+msgstr "Log in"
+
+msgid "Единое окно поддержки студентов"
+msgstr "One-stop student support"
+
+msgid "Обращения в деканат, общежитие, бухгалтерию и IT — в одном месте"
+msgstr ""
+"Requests to the dean's office, dormitory, finance office and IT — in one "
+"place"
+
+msgid "Прозрачные сроки ответа и статус в реальном времени"
+msgstr "Transparent response times and real-time status"
+
+msgid "База знаний и сообщество студентов"
+msgstr "Knowledge base and student community"
+
+msgid "Учебный проект курса «Управление ИТ-проектами», 2026"
+msgstr "Course project for “IT Project Management”, 2026"
+
+msgid "Вход в систему"
+msgstr "Sign in"
+
+msgid "Используйте учётную запись университета."
+msgstr "Use your university account."
+
+msgid "Неверный логин или пароль."
+msgstr "Invalid username or password."
+
+msgid "Логин"
+msgstr "Username"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Войти"
+msgstr "Sign in"
+
+msgid "Демо-доступ"
+msgstr "Demo access"
+
+msgid "Студент"
+msgstr "Student"
+
+msgid "Сотрудник деканата"
+msgstr "Dean's office staff"
+
+msgid "Администратор"
+msgstr "Administrator"
+
+msgid "Пароль для всех"
+msgstr "Password for all accounts"
+
+msgid "Профиль"
+msgstr "Profile"
+
+msgid "Сохранить"
+msgstr "Save"
+
+msgid "ID студента"
+msgstr "Student ID"
+
+msgid "Факультет"
+msgstr "Faculty"
+
+msgid "Группа"
+msgstr "Group"
+
+msgid "Курс"
+msgstr "Year"
+
+msgid "Подразделение"
+msgstr "Department"
+
+msgid ""
+"Учебные данные (факультет, группа, курс) синхронизируются из системы вуза и "
+"не редактируются здесь."
+msgstr ""
+"Academic data (faculty, group, year) is synced from the university system "
+"and cannot be edited here."
+
+msgid "Написать сообщение"
+msgstr "Send a message"
+
+msgid "Перейти к содержимому"
+msgstr "Skip to content"
+
+msgid "Основное меню"
+msgstr "Main menu"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Поддержка"
+msgstr "Support"
+
+msgid "Очередь обращений"
+msgstr "Request queue"
+
+msgid "Мои обращения"
+msgstr "My requests"
+
+msgid "Новое обращение"
+msgstr "New request"
+
+msgid "Службы вуза"
+msgstr "University services"
+
+msgid "База знаний"
+msgstr "Knowledge base"
+
+msgid "Общение"
+msgstr "Communication"
+
+msgid "Сообщество"
+msgstr "Community"
+
+msgid "Сообщения"
+msgstr "Messages"
+
+msgid "Объявления"
+msgstr "Announcements"
+
+msgid "Управление"
+msgstr "Management"
+
+msgid "Аналитика"
+msgstr "Analytics"
+
+msgid "Администрирование"
+msgstr "Administration"
+
+msgid "Меню"
+msgstr "Menu"
+
+msgid "Поиск по базе знаний, сообществу и обращениям"
+msgstr "Search the knowledge base, community and requests"
+
+msgid "Язык интерфейса"
+msgstr "Interface language"
+
+msgid "Уведомления"
+msgstr "Notifications"
+
+msgid "Выйти"
+msgstr "Log out"
+
+msgid "Спрашивайте, делитесь опытом и помогайте друг другу."
+msgstr "Ask questions, share experience and help each other."
+
+msgid "Тем"
+msgstr "Topics"
+
+msgid "назад"
+msgstr "ago"
+
+msgid "Новые темы"
+msgstr "New topics"
+
+msgid ""
+"Правила: уважение, без персональных данных других людей, без рекламы. "
+"Нарушения можно отправить модераторам кнопкой «Пожаловаться»."
+msgstr ""
+"Rules: be respectful, no personal data of other people, no ads. Report "
+"violations to moderators with the “Report” button."
+
+msgid "Новая тема"
+msgstr "New topic"
+
+msgid "Поиск по темам"
+msgstr "Search topics"
+
+msgid "скрыто"
+msgstr "hidden"
+
+msgid "Тем пока нет — начните первую!"
+msgstr "No topics yet — start the first one!"
+
+msgid "закрыто для ответов"
+msgstr "closed for replies"
+
+msgid "Закрепить"
+msgstr "Pin"
+
+msgid "Закрыть"
+msgstr "Lock"
+
+msgid "Скрыть"
+msgstr "Hide"
+
+msgid "Ответы"
+msgstr "Replies"
+
+msgid "сотрудник"
+msgstr "staff"
+
+msgid "Решение"
+msgstr "Solution"
+
+msgid "Снять отметку"
+msgstr "Unmark"
+
+msgid "Это решение"
+msgstr "Mark as solution"
+
+msgid "Пожаловаться"
+msgstr "Report"
+
+msgid "Ответов пока нет."
+msgstr "No replies yet."
+
+msgid "Ответить"
+msgstr "Reply"
+
+msgid "Опубликовать"
+msgstr "Publish"
+
+msgid "Новое объявление"
+msgstr "New announcement"
+
+msgid "Отмена"
+msgstr "Cancel"
+
+msgid "Пока нет объявлений."
+msgstr "No announcements yet."
+
+msgid "Здравствуйте"
+msgstr "Hello"
+
+msgid "Открытые"
+msgstr "Open"
+
+msgid "Просрочены по SLA"
+msgstr "SLA overdue"
+
+msgid "Без исполнителя"
+msgstr "Unassigned"
+
+msgid "Назначены мне"
+msgstr "Assigned to me"
+
+msgid "Ближайшие сроки"
+msgstr "Upcoming deadlines"
+
+msgid "Вся очередь"
+msgstr "Full queue"
+
+msgid "срок"
+msgstr "due"
+
+msgid "Открытых обращений нет"
+msgstr "No open requests"
+
+msgid "Мои открытые обращения"
+msgstr "My open requests"
+
+msgid "Все"
+msgstr "All"
+
+msgid "ответ до"
+msgstr "reply by"
+
+msgid "Открытых обращений нет."
+msgstr "No open requests."
+
+msgid "Решено обращений:"
+msgstr "Resolved requests:"
+
+msgid "Быстрые действия"
+msgstr "Quick actions"
+
+msgid "Заказать справку"
+msgstr "Request a certificate"
+
+msgid "Куда обратиться?"
+msgstr "Where to go?"
+
+msgid "Частые вопросы"
+msgstr "FAQ"
+
+msgid "Спросить у студентов"
+msgstr "Ask other students"
+
+msgid "Новых уведомлений нет."
+msgstr "No new notifications."
+
+msgid "Популярное в базе знаний"
+msgstr "Popular in the knowledge base"
+
+msgid "Обсуждают сейчас"
+msgstr "Trending discussions"
+
+msgid "Отметить все прочитанными"
+msgstr "Mark all as read"
+
+msgid "новое"
+msgstr "new"
+
+msgid "Уведомлений нет."
+msgstr "No notifications."
+
+msgid "Введите запрос в строке поиска вверху."
+msgstr "Type a query in the search bar above."
+
+msgid "Ничего не найдено"
+msgstr "Nothing found"
+
+msgid "Обращения"
+msgstr "Requests"
+
+msgid "Не нашли ответ?"
+msgstr "Didn't find an answer?"
+
+msgid "Создайте обращение"
+msgstr "Create a request"
+
+msgid "Куда обращаться, где находится и в какие сроки отвечает каждая служба."
+msgstr "Where to go, where each service is located and how fast it responds."
+
+msgid "ч"
+msgstr "h"
+
+msgid "Открытых обращений"
+msgstr "Open requests"
+
+msgid ""
+"Опишите вопрос — мы направим его в нужную службу и покажем срок ответа."
+msgstr ""
+"Describe your question — we'll route it to the right service and show the "
+"response deadline."
+
+msgid "Возможно, ответ уже есть:"
+msgstr "Maybe the answer already exists:"
+
+msgid "Подсказка"
+msgstr "Suggestion"
+
+msgid "Похоже, это:"
+msgstr "Looks like:"
+
+msgid "Выбрать"
+msgstr "Select"
+
+msgid ""
+"Подсказку формирует автоматический классификатор. Сотрудник проверит и при "
+"необходимости перенаправит обращение."
+msgstr ""
+"The suggestion comes from an automatic classifier. Staff will check it and "
+"reroute the request if needed."
+
+msgid "Отправить обращение"
+msgstr "Submit request"
+
+msgid "Службы и сроки ответа"
+msgstr "Services and response times"
+
+msgid ""
+"Не указывайте ИИН, номера карт и пароли — сотрудник запросит их при "
+"необходимости."
+msgstr ""
+"Do not include your IIN, card numbers or passwords — staff will ask for them"
+" if needed."
+
+msgid "К списку"
+msgstr "Back to list"
+
+msgid "Переписка"
+msgstr "Conversation"
+
+msgid "Внутренняя заметка"
+msgstr "Internal note"
+
+msgid "Пока нет сообщений. Сотрудник ответит до"
+msgstr "No messages yet. Staff will reply by"
+
+msgid "Отправить"
+msgstr "Send"
+
+msgid "Оцените работу службы"
+msgstr "Rate the service"
+
+msgid "Отправить оценку"
+msgstr "Submit rating"
+
+msgid "Журнал изменений"
+msgstr "Change log"
+
+msgid "Детали"
+msgstr "Details"
+
+msgid "Категория"
+msgstr "Category"
+
+msgid "Приоритет"
+msgstr "Priority"
+
+msgid "Исполнитель"
+msgstr "Assignee"
+
+msgid "Создано"
+msgstr "Created"
+
+msgid "Срок по SLA"
+msgstr "SLA deadline"
+
+msgid "Просрочено"
+msgstr "Overdue"
+
+msgid "Первый ответ"
+msgstr "First response"
+
+msgid "Решено"
+msgstr "Resolved"
+
+msgid "Оценка"
+msgstr "Rating"
+
+msgid "не определено"
+msgstr "not determined"
+
+msgid "перенаправлено вручную"
+msgstr "rerouted manually"
+
+msgid "Действия"
+msgstr "Actions"
+
+msgid "Вопрос не решён"
+msgstr "Not resolved"
+
+msgid "Закрыть обращение"
+msgstr "Close request"
+
+msgid "Фильтр"
+msgstr "Filter"
+
+msgid "Мои"
+msgstr "Mine"
+
+msgid "Просроченные"
+msgstr "Overdue"
+
+msgid "Номер, тема или фамилия"
+msgstr "Number, subject or last name"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Любой статус"
+msgstr "Any status"
+
+msgid "Применить"
+msgstr "Apply"
+
+msgid "Номер"
+msgstr "Number"
+
+msgid "Тема"
+msgstr "Subject"
+
+msgid "Срок"
+msgstr "Due"
+
+msgid "Обращений не найдено."
+msgstr "No requests found."
+
+msgid "Аналитика поддержки"
+msgstr "Support analytics"
+
+msgid "За последние"
+msgstr "Last"
+
+msgid "дн."
+msgstr "days"
+
+msgid "метрики SLO и реализации выгод"
+msgstr "SLO and benefits realization metrics"
+
+msgid "Обращений"
+msgstr "Requests"
+
+msgid "Открыто сейчас"
+msgstr "Open now"
+
+msgid "Решено в срок (SLA)"
+msgstr "Resolved on time (SLA)"
+
+msgid "Среднее время первого ответа"
+msgstr "Average first response time"
+
+msgid "Среднее время решения"
+msgstr "Average resolution time"
+
+msgid "Удовлетворённость (CSAT)"
+msgstr "Satisfaction (CSAT)"
+
+msgid "оценок"
+msgstr "ratings"
+
+msgid "Точность автоподсказки категории"
+msgstr "Category suggestion accuracy"
+
+msgid "По подразделениям"
+msgstr "By department"
+
+msgid "Всего"
+msgstr "Total"
+
+msgid "Открыто"
+msgstr "Open"
+
+msgid "Топ категорий"
+msgstr "Top categories"
+
+msgid "Страницы"
+msgstr "Pages"
+
+msgid "Назад"
+msgstr "Back"
+
+msgid "Далее"
+msgstr "Next"
+
+msgid "обновлено"
+msgstr "updated"
+
+msgid "Спасибо за отзыв!"
+msgstr "Thanks for your feedback!"
+
+msgid "Статья помогла?"
+msgstr "Was this article helpful?"
+
+msgid "Да"
+msgstr "Yes"
+
+msgid "Нет, создать обращение"
+msgstr "No, create a request"
+
+msgid "Похожие статьи"
+msgstr "Related articles"
+
+msgid "Написать в"
+msgstr "Write to"
+
+msgid "Ответы на частые вопросы — быстрее, чем ждать ответа службы."
+msgstr "Answers to common questions — faster than waiting for a reply."
+
+msgid "Например: справка, стипендия, Wi-Fi"
+msgstr "For example: certificate, scholarship, Wi-Fi"
+
+msgid "Ничего не найдено."
+msgstr "Nothing found."
+
+msgid "Популярное"
+msgstr "Popular"
+
+msgid "Начните переписку."
+msgstr "Start the conversation."
+
+msgid "Сообщение"
+msgstr "Message"
+
+msgid "Напишите сообщение…"
+msgstr "Write a message…"
+
+msgid "Найти собеседника"
+msgstr "Find someone"
+
+msgid "Вы"
+msgstr "You"
+
+msgid ""
+"Переписок пока нет. Найдите однокурсника или сотрудника в разделе «Люди»."
+msgstr "No conversations yet. Find a classmate or staff member in “People”."
+
+msgid "Сотрудник службы"
+msgstr "Service staff"
+
+msgid "Преподаватель"
+msgstr "Teacher"
+
+msgid "Роль"
+msgstr "Role"
+
+msgid "Отчество"
+msgstr "Middle name"
+
+msgid "Для сотрудников: подразделение, обращения которого они обрабатывают."
+msgstr "For staff: the department whose requests they handle."
+
+msgid "О себе"
+msgstr "About me"
+
+msgid "Показывать меня в списке студентов"
+msgstr "Show me in the student directory"
+
+msgid "Пользователь"
+msgstr "User"
+
+msgid "Пользователи"
+msgstr "Users"
+
+msgid "Профиль сохранён."
+msgstr "Profile saved."
+
+msgid "Ваш ответ"
+msgstr "Your reply"
+
+msgid "Название"
+msgstr "Name"
+
+msgid "Название (қаз.)"
+msgstr "Name (Kazakh)"
+
+msgid "Название (eng)"
+msgstr "Name (English)"
+
+msgid "Описание"
+msgstr "Description"
+
+msgid "Раздел сообщества"
+msgstr "Community section"
+
+msgid "Разделы сообщества"
+msgstr "Community sections"
+
+msgid "Заголовок"
+msgstr "Title"
+
+msgid "Текст"
+msgstr "Text"
+
+msgid "Закреплено"
+msgstr "Pinned"
+
+msgid "Закрыто для ответов"
+msgstr "Closed for replies"
+
+msgid "Скрыто модератором"
+msgstr "Hidden by moderator"
+
+msgid "Темы"
+msgstr "Topics"
+
+msgid "Ответ"
+msgstr "Reply"
+
+msgid "Причина"
+msgstr "Reason"
+
+msgid "Жалоба"
+msgstr "Report"
+
+msgid "Жалобы"
+msgstr "Reports"
+
+msgid "Тема закрыта для ответов."
+msgstr "This topic is closed for replies."
+
+msgid "Новый ответ в теме «%(title)s»"
+msgstr "New reply in “%(title)s”"
+
+msgid "Нарушение правил"
+msgstr "Rule violation"
+
+msgid "Жалоба отправлена модераторам."
+msgstr "Report sent to moderators."
+
+msgid "Аудитория"
+msgstr "Audience"
+
+msgid "Значение аудитории"
+msgstr "Audience value"
+
+msgid "Название факультета, группы или номер курса"
+msgstr "Faculty or group name, or year number"
+
+msgid "От подразделения"
+msgstr "From department"
+
+msgid "Опубликовано"
+msgstr "Published"
+
+msgid "Объявление"
+msgstr "Announcement"
+
+msgid "Объявление опубликовано."
+msgstr "Announcement published."
+
+msgid "Не знаю — определить автоматически"
+msgstr "Not sure — detect automatically"
+
+msgid "Опишите ситуацию"
+msgstr "Describe the situation"
+
+msgid "Срочность"
+msgstr "Urgency"
+
+msgid "Файл (PDF, JPG, PNG, DOCX, до 5 МБ)"
+msgstr "File (PDF, JPG, PNG, DOCX, up to 5 MB)"
+
+msgid "Внутренняя заметка (не видна студенту)"
+msgstr "Internal note (hidden from the student)"
+
+msgid "Файл"
+msgstr "File"
+
+msgid "— не назначен —"
+msgstr "— unassigned —"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Код"
+msgstr "Code"
+
+msgid "Кабинет / корпус"
+msgstr "Room / building"
+
+msgid "Часы работы"
+msgstr "Working hours"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Иконка (эмодзи)"
+msgstr "Icon (emoji)"
+
+msgid "Подразделения"
+msgstr "Departments"
+
+msgid "Срок решения, рабочих часов"
+msgstr "Resolution time, working hours"
+
+msgid "Срок первого ответа, часов"
+msgstr "First response time, hours"
+
+msgid "Ключевые слова"
+msgstr "Keywords"
+
+msgid "Через запятую, на любых языках. Используются базовым классификатором."
+msgstr "Comma-separated, any language. Used by the baseline classifier."
+
+msgid "Активна"
+msgstr "Active"
+
+msgid "Категория обращения"
+msgstr "Request category"
+
+msgid "Категории обращений"
+msgstr "Request categories"
+
+msgid "Новое"
+msgstr "New"
+
+msgid "В работе"
+msgstr "In progress"
+
+msgid "Ждёт ответа студента"
+msgstr "Waiting for student"
+
+msgid "Закрыто"
+msgstr "Closed"
+
+msgid "Низкий"
+msgstr "Low"
+
+msgid "Обычный"
+msgstr "Normal"
+
+msgid "Высокий"
+msgstr "High"
+
+msgid "Срочный"
+msgstr "Urgent"
+
+msgid "Автор"
+msgstr "Author"
+
+msgid "Предложенная категория"
+msgstr "Suggested category"
+
+msgid "Источник подсказки"
+msgstr "Suggestion source"
+
+msgid "Уверенность подсказки"
+msgstr "Suggestion confidence"
+
+msgid "Перенаправлено вручную"
+msgstr "Rerouted manually"
+
+msgid "Обновлено"
+msgstr "Updated"
+
+msgid "Комментарий к оценке"
+msgstr "Rating comment"
+
+msgid "Обращение"
+msgstr "Request"
+
+msgid "Видна только сотрудникам"
+msgstr "Visible to staff only"
+
+msgid "Недопустимый тип файла. Разрешены: %(ext)s"
+msgstr "File type not allowed. Allowed: %(ext)s"
+
+msgid "Файл больше 5 МБ."
+msgstr "File is larger than 5 MB."
+
+msgid "создано"
+msgstr "created"
+
+msgid "статус"
+msgstr "status"
+
+msgid "перенаправлено"
+msgstr "rerouted"
+
+msgid "назначено"
+msgstr "assigned"
+
+msgid "приоритет"
+msgstr "priority"
+
+msgid "оценка"
+msgstr "rating"
+
+msgid "Шаблон ответа"
+msgstr "Canned response"
+
+msgid "Шаблоны ответов"
+msgstr "Canned responses"
+
+msgid "Новое обращение %(number)s: %(subject)s"
+msgstr "New request %(number)s: %(subject)s"
+
+msgid "Ответ по обращению %(number)s"
+msgstr "Reply to request %(number)s"
+
+msgid "Студент ответил по обращению %(number)s"
+msgstr "Student replied to request %(number)s"
+
+msgid "Статус обращения %(number)s: %(status)s"
+msgstr "Request %(number)s status: %(status)s"
+
+msgid "Обращение %(number)s перенаправлено в ваше подразделение"
+msgstr "Request %(number)s was routed to your department"
+
+msgid "Вам назначено обращение %(number)s"
+msgstr "Request %(number)s was assigned to you"
+
+msgid "Обращение %(number)s создано. Срок ответа — до %(due)s."
+msgstr "Request %(number)s created. Response due by %(due)s."
+
+msgid "Обращение закрыто. Создайте новое."
+msgstr "This request is closed. Please create a new one."
+
+msgid "Сообщение отправлено."
+msgstr "Message sent."
+
+msgid "Проверьте поля формы."
+msgstr "Please check the form fields."
+
+msgid "Такой переход статуса недопустим."
+msgstr "This status change is not allowed."
+
+msgid "Изменения сохранены."
+msgstr "Changes saved."
+
+msgid "Обращение закрыто."
+msgstr "Request closed."
+
+msgid "Обращение %(number)s переоткрыто студентом"
+msgstr "Request %(number)s was reopened by the student"
+
+msgid "Обращение переоткрыто."
+msgstr "Request reopened."
+
+msgid "Спасибо за оценку!"
+msgstr "Thanks for your rating!"
+
+msgid "Адрес"
+msgstr "Slug"
+
+msgid "Кратко"
+msgstr "Summary"
+
+msgid "Язык"
+msgstr "Language"
+
+msgid "Теги"
+msgstr "Tags"
+
+msgid "Через запятую"
+msgstr "Comma-separated"
+
+msgid "Статья базы знаний"
+msgstr "Knowledge base article"
+
+msgid "Новое сообщение от %(name)s"
+msgstr "New message from %(name)s"
+
+msgid "Нельзя написать самому себе."
+msgstr "You can't message yourself."
+
+msgid "Қазақша"
+msgstr "Қазақша"
+
+msgid "Русский"
+msgstr "Русский"
+
+msgid "English"
+msgstr "English"

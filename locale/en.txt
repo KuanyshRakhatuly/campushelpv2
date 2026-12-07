@@ -1,0 +1,305 @@
+You don't have access to this page.
+Page not found.
+Something went wrong. We already know about the error.
+Go to home page
+People
+Name, group or faculty
+Search
+Find
+Message
+No one found.
+Log in
+One-stop student support
+Requests to the dean's office, dormitory, finance office and IT — in one place
+Transparent response times and real-time status
+Knowledge base and student community
+Course project for “IT Project Management”, 2026
+Sign in
+Use your university account.
+Invalid username or password.
+Username
+Password
+Sign in
+Demo access
+Student
+Dean's office staff
+Administrator
+Password for all accounts
+Profile
+Save
+Student ID
+Faculty
+Group
+Year
+Department
+Academic data (faculty, group, year) is synced from the university system and cannot be edited here.
+Send a message
+Skip to content
+Main menu
+Home
+Support
+Request queue
+My requests
+New request
+University services
+Knowledge base
+Communication
+Community
+Messages
+Announcements
+Management
+Analytics
+Administration
+Menu
+Search the knowledge base, community and requests
+Interface language
+Notifications
+Log out
+Ask questions, share experience and help each other.
+Topics
+ago
+New topics
+Rules: be respectful, no personal data of other people, no ads. Report violations to moderators with the “Report” button.
+New topic
+Search topics
+hidden
+No topics yet — start the first one!
+closed for replies
+Pin
+Lock
+Hide
+Replies
+staff
+Solution
+Unmark
+Mark as solution
+Report
+No replies yet.
+Reply
+Publish
+New announcement
+Cancel
+No announcements yet.
+Hello
+Open
+SLA overdue
+Unassigned
+Assigned to me
+Upcoming deadlines
+Full queue
+due
+No open requests
+My open requests
+All
+reply by
+No open requests.
+Resolved requests:
+Quick actions
+Request a certificate
+Where to go?
+FAQ
+Ask other students
+No new notifications.
+Popular in the knowledge base
+Trending discussions
+Mark all as read
+new
+No notifications.
+Type a query in the search bar above.
+Nothing found
+Requests
+Didn't find an answer?
+Create a request
+Where to go, where each service is located and how fast it responds.
+h
+Open requests
+Describe your question — we'll route it to the right service and show the response deadline.
+Maybe the answer already exists:
+Suggestion
+Looks like:
+Select
+The suggestion comes from an automatic classifier. Staff will check it and reroute the request if needed.
+Submit request
+Services and response times
+Do not include your IIN, card numbers or passwords — staff will ask for them if needed.
+Back to list
+Conversation
+Internal note
+No messages yet. Staff will reply by
+Send
+Rate the service
+Submit rating
+Change log
+Details
+Category
+Priority
+Assignee
+Created
+SLA deadline
+Overdue
+First response
+Resolved
+Rating
+not determined
+rerouted manually
+Actions
+Not resolved
+Close request
+Filter
+Mine
+Overdue
+Number, subject or last name
+Status
+Any status
+Apply
+Number
+Subject
+Due
+No requests found.
+Support analytics
+Last
+days
+SLO and benefits realization metrics
+Requests
+Open now
+Resolved on time (SLA)
+Average first response time
+Average resolution time
+Satisfaction (CSAT)
+ratings
+Category suggestion accuracy
+By department
+Total
+Open
+Top categories
+Pages
+Back
+Next
+updated
+Thanks for your feedback!
+Was this article helpful?
+Yes
+No, create a request
+Related articles
+Write to
+Answers to common questions — faster than waiting for a reply.
+For example: certificate, scholarship, Wi-Fi
+Nothing found.
+Popular
+Start the conversation.
+Message
+Write a message…
+Find someone
+You
+No conversations yet. Find a classmate or staff member in “People”.
+Service staff
+Teacher
+Role
+Middle name
+For staff: the department whose requests they handle.
+About me
+Show me in the student directory
+User
+Users
+Profile saved.
+Your reply
+Name
+Name (Kazakh)
+Name (English)
+Description
+Community section
+Community sections
+Title
+Text
+Pinned
+Closed for replies
+Hidden by moderator
+Topics
+Reply
+Reason
+Report
+Reports
+This topic is closed for replies.
+New reply in “%(title)s”
+Rule violation
+Report sent to moderators.
+Audience
+Audience value
+Faculty or group name, or year number
+From department
+Published
+Announcement
+Announcement published.
+Not sure — detect automatically
+Describe the situation
+Urgency
+File (PDF, JPG, PNG, DOCX, up to 5 MB)
+Internal note (hidden from the student)
+File
+— unassigned —
+Comment
+Code
+Room / building
+Working hours
+E-mail
+Phone
+Icon (emoji)
+Departments
+Resolution time, working hours
+First response time, hours
+Keywords
+Comma-separated, any language. Used by the baseline classifier.
+Active
+Request category
+Request categories
+New
+In progress
+Waiting for student
+Closed
+Low
+Normal
+High
+Urgent
+Author
+Suggested category
+Suggestion source
+Suggestion confidence
+Rerouted manually
+Updated
+Rating comment
+Request
+Visible to staff only
+File type not allowed. Allowed: %(ext)s
+File is larger than 5 MB.
+created
+status
+rerouted
+assigned
+priority
+rating
+Canned response
+Canned responses
+New request %(number)s: %(subject)s
+Reply to request %(number)s
+Student replied to request %(number)s
+Request %(number)s status: %(status)s
+Request %(number)s was routed to your department
+Request %(number)s was assigned to you
+Request %(number)s created. Response due by %(due)s.
+This request is closed. Please create a new one.
+Message sent.
+Please check the form fields.
+This status change is not allowed.
+Changes saved.
+Request closed.
+Request %(number)s was reopened by the student
+Request reopened.
+Thanks for your rating!
+Slug
+Summary
+Language
+Tags
+Comma-separated
+Knowledge base article
+New message from %(name)s
+You can't message yourself.

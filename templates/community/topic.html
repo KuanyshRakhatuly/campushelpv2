@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="meta"><a href="{% url 'community:section' topic.section.slug %}">← {{ topic.section.localized_name }}</a></div><h1>{% if topic.solved_post_id %}✅ {% endif %}{{ topic.title }}</h1>
+<div class="meta">{{ topic.author.display_name }} · {{ topic.created_at|date:"d.m.Y H:i" }}{% if topic.is_locked %} · 🔒 {% translate "закрыто для ответов" %}{% endif %}</div></div>
+{% if user.is_service_staff %}<form method="post" action="{% url 'community:moderate' topic.pk %}" class="btn-row">{% csrf_token %}
+<button class="btn secondary sm" name="action" value="pin">📌 {% translate "Закрепить" %}</button><button class="btn secondary sm" name="action" value="lock">🔒 {% translate "Закрыть" %}</button><button class="btn secondary sm" name="action" value="hide">🙈 {% translate "Скрыть" %}</button></form>{% endif %}</div>
+<section class="card"><div class="article-body">{{ topic.body }}</div></section>
+<section class="card"><h2>{% translate "Ответы" %} ({{ posts|length }})</h2>
+<div class="thread">{% for p in posts %}
+  <div class="msg" id="post-{{ p.pk }}"><span class="avatar" aria-hidden="true">{{ p.author.first_name|first|upper }}{{ p.author.last_name|first|upper }}</span>
+  <div class="bubble"{% if topic.solved_post_id == p.pk %} style="border:2px solid var(--ok)"{% endif %}><div class="row"><strong><a href="{% url 'accounts:public_profile' p.author.username %}">{{ p.author.display_name }}</a>{% if p.author.is_service_staff %} <span class="badge new">{% translate "сотрудник" %}</span>{% endif %}{% if topic.solved_post_id == p.pk %} <span class="badge ok">✅ {% translate "Решение" %}</span>{% endif %}{% if p.is_hidden %} <span class="badge overdue">{% translate "скрыто" %}</span>{% endif %}</strong><span class="meta">{{ p.created_at|date:"d.m.Y H:i" }}</span></div>
+  <div class="body">{{ p.body }}</div>
+  <div class="btn-row" style="margin-top:.4rem">
+    <form method="post" action="{% url 'community:like' p.pk %}">{% csrf_token %}<button class="btn ghost sm" type="submit" aria-pressed="{% if p.pk in liked %}true{% else %}false{% endif %}">{% if p.pk in liked %}❤️{% else %}🤍{% endif %} {{ p.like_count }}</button></form>
+    {% if user == topic.author or user.is_service_staff %}<form method="post" action="{% url 'community:solution' p.pk %}">{% csrf_token %}<button class="btn ghost sm" type="submit">✅ {% if topic.solved_post_id == p.pk %}{% translate "Снять отметку" %}{% else %}{% translate "Это решение" %}{% endif %}</button></form>{% endif %}
+    {% if p.author != user %}<form method="post" action="{% url 'community:report' p.pk %}">{% csrf_token %}<input type="hidden" name="reason" value="user report"><button class="btn ghost sm" type="submit">⚠️ {% translate "Пожаловаться" %}</button></form>{% endif %}
+    {% if user.is_service_staff and not p.is_hidden %}<form method="post" action="{% url 'community:moderate' topic.pk %}">{% csrf_token %}<input type="hidden" name="post" value="{{ p.pk }}"><button class="btn ghost sm" name="action" value="hide_post">🙈 {% translate "Скрыть" %}</button></form>{% endif %}
+  </div></div></div>
+{% empty %}<p class="muted">{% translate "Ответов пока нет." %}</p>{% endfor %}</div></section>
+{% if not topic.is_locked %}<section class="card"><form method="post">{% csrf_token %}{% include "includes/form.html" %}<button class="btn" type="submit">{% translate "Ответить" %}</button></form></section>{% endif %}
+{% endblock %}

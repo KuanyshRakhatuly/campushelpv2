@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ section.localized_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="meta"><a href="{% url 'community:index' %}">← {% translate "Сообщество" %}</a></div><h1>{{ section.icon }} {{ section.localized_name }}</h1><p class="muted">{{ section.description }}</p></div>
+<a class="btn" href="{% url 'community:topic_create' section.slug %}">➕ {% translate "Новая тема" %}</a></div>
+<form class="filters"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Поиск по темам' %}" aria-label="{% translate 'Поиск' %}"><button class="btn secondary">{% translate "Найти" %}</button></form>
+<div class="card"><ul class="list">{% for t in page %}
+  <li class="row"><div class="grow"><a href="{{ t.get_absolute_url }}"><strong>{% if t.is_pinned %}📌 {% endif %}{% if t.solved_post_id %}✅ {% endif %}{% if t.is_locked %}🔒 {% endif %}{{ t.title }}</strong></a>{% if t.is_hidden %} <span class="badge overdue">{% translate "скрыто" %}</span>{% endif %}<div class="meta">{{ t.author.display_name }} · {{ t.created_at|date:"d.m.Y" }}</div></div><span class="badge">💬 {{ t.reply_count }}</span></li>
+{% empty %}<li class="empty"><span class="big">🗨️</span>{% translate "Тем пока нет — начните первую!" %}</li>{% endfor %}</ul></div>
+{% include "includes/pagination.html" %}
+{% endblock %}

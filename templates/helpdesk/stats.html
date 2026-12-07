@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Аналитика" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Аналитика поддержки" %}</h1><p class="muted">{% translate "За последние" %} {{ days }} {% translate "дн." %} · {% translate "метрики SLO и реализации выгод" %}</p></div>
+<nav class="tabs"><a href="?days=7" {% if days == 7 %}aria-current="page"{% endif %}>7</a><a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>30</a><a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>90</a></nav></div>
+<div class="grid grid-4">
+  <div class="stat"><div class="label">{% translate "Обращений" %}</div><div class="value">{{ total }}</div></div>
+  <div class="stat"><div class="label">{% translate "Открыто сейчас" %}</div><div class="value">{{ open }}</div></div>
+  <div class="stat danger"><div class="label">{% translate "Просрочено" %}</div><div class="value">{{ overdue }}</div></div>
+  <div class="stat {% if sla_pct and sla_pct >= 90 %}ok{% else %}warn{% endif %}"><div class="label">{% translate "Решено в срок (SLA)" %}</div><div class="value">{% if sla_pct is not None %}{{ sla_pct }}%{% else %}—{% endif %}</div></div>
+  <div class="stat"><div class="label">{% translate "Среднее время первого ответа" %}</div><div class="value">{% if avg_first_h is not None %}{{ avg_first_h }} {% translate "ч" %}{% else %}—{% endif %}</div></div>
+  <div class="stat"><div class="label">{% translate "Среднее время решения" %}</div><div class="value">{% if avg_resolve_h is not None %}{{ avg_resolve_h }} {% translate "ч" %}{% else %}—{% endif %}</div></div>
+  <div class="stat ok"><div class="label">{% translate "Удовлетворённость (CSAT)" %}</div><div class="value">{% if csat %}{{ csat }}/5{% else %}—{% endif %}</div><div class="meta">{% translate "оценок" %}: {{ rated_count }}</div></div>
+  <div class="stat"><div class="label">{% translate "Точность автоподсказки категории" %}</div><div class="value">{% if suggestion_acc is not None %}{{ suggestion_acc }}%{% else %}—{% endif %}</div><div class="meta">n = {{ suggestion_total }}</div></div>
+</div>
+<div class="grid grid-2" style="margin-top:1rem">
+  <section class="card table-wrap"><h2>{% translate "По подразделениям" %}</h2>
+    <table class="table"><thead><tr><th>{% translate "Подразделение" %}</th><th>{% translate "Всего" %}</th><th>{% translate "Открыто" %}</th><th>{% translate "Просрочено" %}</th><th>CSAT</th></tr></thead>
+    <tbody>{% for r in by_department %}<tr><td>{{ r.department__name }}</td><td>{{ r.total }}</td><td>{{ r.open }}</td><td>{% if r.overdue %}<span class="badge overdue">{{ r.overdue }}</span>{% else %}0{% endif %}</td><td>{{ r.avg_rating|floatformat:1|default:"—" }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}</tbody></table>
+  </section>
+  <section class="card table-wrap"><h2>{% translate "Топ категорий" %}</h2>
+    <table class="table"><thead><tr><th>{% translate "Категория" %}</th><th>{% translate "Подразделение" %}</th><th>{% translate "Всего" %}</th></tr></thead>
+    <tbody>{% for r in by_category %}<tr><td>{{ r.category__name }}</td><td class="meta">{{ r.department__name }}</td><td>{{ r.total }}</td></tr>{% empty %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table>
+  </section>
+</div>
+{% endblock %}

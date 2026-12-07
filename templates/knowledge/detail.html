@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<div class="split">
+  <article class="card">
+    <div class="meta"><a href="{% url 'knowledge:list' %}">← {% translate "База знаний" %}</a></div>
+    <h1 style="margin-top:.5rem">{{ article.title }}</h1>
+    <div class="meta" style="margin-bottom:1rem">{% if article.department %}{{ article.department.localized_name }} · {% endif %}{% translate "обновлено" %} {{ article.updated_at|date:"d.m.Y" }}</div>
+    <div class="article-body">{{ article.body }}</div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:1.5rem 0">
+    {% if already_voted %}<p class="muted">{% translate "Спасибо за отзыв!" %}</p>{% else %}
+    <form method="post" action="{% url 'knowledge:vote' article.slug %}" class="btn-row">{% csrf_token %}<span>{% translate "Статья помогла?" %}</span>
+      <button class="btn secondary sm" name="helpful" value="yes">👍 {% translate "Да" %}</button>
+      <button class="btn secondary sm" name="helpful" value="no">👎 {% translate "Нет, создать обращение" %}</button></form>{% endif %}
+  </article>
+  <aside class="card"><h2>{% translate "Похожие статьи" %}</h2><ul class="list">{% for a in related %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul>
+    {% if article.department %}<p style="margin-top:1rem"><a class="btn" href="{% url 'helpdesk:create' %}">✉️ {% translate "Написать в" %} {{ article.department.localized_name }}</a></p>{% endif %}</aside>
+</div>
+{% endblock %}

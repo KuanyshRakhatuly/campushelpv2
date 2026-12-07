@@ -1,0 +1,7 @@
+{% load i18n %}{% if page.has_other_pages %}
+<nav class="pagination" aria-label="{% translate 'Страницы' %}">
+  {% if page.has_previous %}<a class="btn secondary sm" href="?{% if q %}q={{ q|urlencode }}&{% endif %}{% if view %}view={{ view }}&{% endif %}page={{ page.previous_page_number }}">← {% translate "Назад" %}</a>{% endif %}
+  <span class="meta">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn secondary sm" href="?{% if q %}q={{ q|urlencode }}&{% endif %}{% if view %}view={{ view }}&{% endif %}page={{ page.next_page_number }}">{% translate "Далее" %} →</a>{% endif %}
+</nav>
+{% endif %}

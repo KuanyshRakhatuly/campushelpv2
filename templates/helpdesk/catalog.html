@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Службы вуза" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Службы вуза" %}</h1><p class="muted">{% translate "Куда обращаться, где находится и в какие сроки отвечает каждая служба." %}</p></div></div>
+<div class="grid grid-3">
+{% for d in departments %}
+  <section class="card dept-card">
+    <div class="ico" aria-hidden="true">{{ d.icon }}</div>
+    <h2 style="margin:0">{{ d.localized_name }}</h2>
+    {% if d.description %}<p class="muted" style="margin:0">{{ d.description }}</p>{% endif %}
+    <dl class="kv">
+      {% if d.location %}<dt>📍</dt><dd>{{ d.location }}</dd>{% endif %}
+      {% if d.working_hours %}<dt>🕘</dt><dd>{{ d.working_hours }}</dd>{% endif %}
+      {% if d.email %}<dt>✉️</dt><dd>{{ d.email }}</dd>{% endif %}
+      {% if d.phone %}<dt>☎️</dt><dd>{{ d.phone }}</dd>{% endif %}
+    </dl>
+    <div class="chips">{% for c in d.categories.all %}{% if c.is_active %}<a class="chip" href="{% url 'helpdesk:create' %}?category={{ c.code }}">{{ c.localized_name }} · {{ c.sla_hours }} {% translate "ч" %}</a>{% endif %}{% endfor %}</div>
+    {% if user.is_service_staff %}<div class="meta">{% translate "Открытых обращений" %}: {{ d.open_count }}</div>{% endif %}
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

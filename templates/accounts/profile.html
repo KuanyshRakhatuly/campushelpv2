@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Профиль" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Профиль" %}</h1></div>
+<div class="split">
+  <form method="post" class="card">{% csrf_token %}{% include "includes/form.html" %}<button class="btn" type="submit">{% translate "Сохранить" %}</button></form>
+  <aside class="card">
+    <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem"><span class="avatar lg">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</span><div><strong>{{ user.display_name }}</strong><div class="meta">{{ user.get_role_display }}</div></div></div>
+    <dl class="kv">
+      <dt>{% translate "Логин" %}</dt><dd>{{ user.username }}</dd>
+      {% if user.student_id %}<dt>{% translate "ID студента" %}</dt><dd>{{ user.student_id }}</dd>{% endif %}
+      {% if user.faculty %}<dt>{% translate "Факультет" %}</dt><dd>{{ user.faculty }}</dd>{% endif %}
+      {% if user.study_group %}<dt>{% translate "Группа" %}</dt><dd>{{ user.study_group }}</dd>{% endif %}
+      {% if user.course_year %}<dt>{% translate "Курс" %}</dt><dd>{{ user.course_year }}</dd>{% endif %}
+      {% if user.department %}<dt>{% translate "Подразделение" %}</dt><dd>{{ user.department.localized_name }}</dd>{% endif %}
+    </dl>
+    <p class="meta" style="margin-top:1rem">{% translate "Учебные данные (факультет, группа, курс) синхронизируются из системы вуза и не редактируются здесь." %}</p>
+  </aside>
+</div>
+{% endblock %}

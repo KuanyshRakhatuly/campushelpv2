@@ -1,0 +1,100 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ ticket.number }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="meta"><a href="{% url 'helpdesk:list' %}">← {% translate "К списку" %}</a></div>
+    <h1>{{ ticket.subject }}</h1>
+    <div class="btn-row"><strong>{{ ticket.number }}</strong> {% include "includes/ticket_badges.html" with t=ticket %}</div>
+  </div>
+</div>
+<div class="split">
+  <div>
+    <section class="card">
+      <div class="msg"><span class="avatar" aria-hidden="true">{{ ticket.author.first_name|first|upper }}{{ ticket.author.last_name|first|upper }}</span>
+        <div class="bubble"><div class="row"><strong>{{ ticket.author.display_name }}</strong><span class="meta">{{ ticket.created_at|date:"d.m.Y H:i" }}</span></div><div class="body">{{ ticket.description }}</div></div></div>
+      {% if attachments %}<div style="margin-top:.75rem" class="chips">{% for a in attachments %}<a class="chip" href="{% url 'helpdesk:attachment' ticket.number a.pk %}">📎 {{ a.original_name }}</a>{% endfor %}</div>{% endif %}
+    </section>
+
+    <section class="card">
+      <h2>{% translate "Переписка" %}</h2>
+      <div class="thread">
+      {% for m in thread %}
+        <div class="msg{% if m.author.is_service_staff %} staff{% endif %}{% if m.is_internal %} internal{% endif %}" id="m{{ m.pk }}">
+          <span class="avatar" aria-hidden="true">{{ m.author.first_name|first|upper }}{{ m.author.last_name|first|upper }}</span>
+          <div class="bubble"><div class="row"><strong>{{ m.author.display_name }}{% if m.author.is_service_staff %} · <span class="meta">{{ m.author.department.localized_name|default:"" }}</span>{% endif %}</strong><span class="meta">{{ m.created_at|date:"d.m.Y H:i" }}</span></div>
+          {% if m.is_internal %}<span class="badge waiting">{% translate "Внутренняя заметка" %}</span>{% endif %}
+          <div class="body">{{ m.body }}</div></div>
+        </div>
+      {% empty %}<p class="muted">{% translate "Пока нет сообщений. Сотрудник ответит до" %} {{ ticket.due_at|date:"d.m.Y H:i" }}.</p>{% endfor %}
+      </div>
+    </section>
+
+    {% if ticket.status != 'closed' %}
+    <section class="card">
+      <h2>{% translate "Ответить" %}</h2>
+      {% if canned %}<div class="chips" style="margin-bottom:.75rem">{% for c in canned %}<button type="button" class="chip" data-canned="{{ c.body }}">⚡ {{ c.title }}</button>{% endfor %}</div>{% endif %}
+      <form method="post" action="{% url 'helpdesk:reply' ticket.number %}" enctype="multipart/form-data">{% csrf_token %}
+        {% include "includes/field.html" with field=reply_form.body %}
+        {% if user.is_service_staff %}{% include "includes/field.html" with field=reply_form.is_internal %}{% endif %}
+        {% include "includes/field.html" with field=reply_form.attachment %}
+        <button class="btn" type="submit">{% translate "Отправить" %}</button>
+      </form>
+    </section>
+    {% endif %}
+
+    {% if rating_form %}
+    <section class="card">
+      <h2>{% translate "Оцените работу службы" %}</h2>
+      <form method="post" action="{% url 'helpdesk:student_action' ticket.number %}">{% csrf_token %}<input type="hidden" name="action" value="rate">
+        <div class="field radio-stars">{{ rating_form.rating }}</div>
+        {% include "includes/field.html" with field=rating_form.rating_comment %}
+        <button class="btn" type="submit">{% translate "Отправить оценку" %}</button></form>
+    </section>
+    {% endif %}
+
+    {% if events %}
+    <section class="card"><h2>{% translate "Журнал изменений" %}</h2>
+      <ul class="list">{% for e in events %}<li class="meta">{{ e.created_at|date:"d.m.Y H:i" }} · {{ e.actor.display_name|default:"—" }} · <strong>{{ e.kind_display }}</strong>{% if e.old_value or e.new_value %}: {{ e.old_value|default:"∅" }} → {{ e.new_value|default:"∅" }}{% endif %}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside>
+    <section class="card">
+      <h2>{% translate "Детали" %}</h2>
+      <dl class="kv">
+        <dt>{% translate "Подразделение" %}</dt><dd>{{ ticket.department.icon }} {{ ticket.department.localized_name }}</dd>
+        <dt>{% translate "Категория" %}</dt><dd>{{ ticket.category.localized_name }}</dd>
+        <dt>{% translate "Приоритет" %}</dt><dd>{{ ticket.get_priority_display }}</dd>
+        <dt>{% translate "Исполнитель" %}</dt><dd>{{ ticket.assignee.display_name|default:"—" }}</dd>
+        <dt>{% translate "Создано" %}</dt><dd>{{ ticket.created_at|date:"d.m.Y H:i" }}</dd>
+        <dt>{% translate "Срок по SLA" %}</dt><dd>{{ ticket.due_at|date:"d.m.Y H:i" }}{% if ticket.is_overdue %} <span class="badge overdue">{% translate "Просрочено" %}</span>{% endif %}</dd>
+        {% if ticket.first_response_at %}<dt>{% translate "Первый ответ" %}</dt><dd>{{ ticket.first_response_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+        {% if ticket.resolved_at %}<dt>{% translate "Решено" %}</dt><dd>{{ ticket.resolved_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+        {% if ticket.rating %}<dt>{% translate "Оценка" %}</dt><dd>{% for i in "12345"|make_list %}{% if forloop.counter <= ticket.rating %}★{% else %}☆{% endif %}{% endfor %}</dd>{% endif %}
+      </dl>
+      {% if user.is_service_staff and ticket.suggestion_source %}
+      <p class="meta" style="margin-top:.75rem"><span class="badge ai">{% translate "Подсказка" %}: {{ ticket.suggestion_source }}</span>
+        {% if ticket.suggested_category %}{{ ticket.suggested_category.localized_name }} ({{ ticket.suggestion_confidence|floatformat:2 }}){% else %}{% translate "не определено" %}{% endif %}
+        {% if ticket.rerouted %} · {% translate "перенаправлено вручную" %}{% endif %}</p>
+      {% endif %}
+    </section>
+
+    {% if staff_form %}
+    <section class="card">
+      <h2>{% translate "Управление" %}</h2>
+      <form method="post" action="{% url 'helpdesk:staff_update' ticket.number %}">{% csrf_token %}{% include "includes/form.html" with form=staff_form %}
+        <button class="btn" type="submit">{% translate "Сохранить" %}</button></form>
+    </section>
+    {% elif ticket.author == user %}
+    <section class="card">
+      <h2>{% translate "Действия" %}</h2>
+      <div class="btn-row">
+      {% if ticket.can_reopen %}<form method="post" action="{% url 'helpdesk:student_action' ticket.number %}">{% csrf_token %}<input type="hidden" name="action" value="reopen"><button class="btn secondary" type="submit">↩️ {% translate "Вопрос не решён" %}</button></form>{% endif %}
+      {% if ticket.status != 'closed' %}<form method="post" action="{% url 'helpdesk:student_action' ticket.number %}">{% csrf_token %}<input type="hidden" name="action" value="close"><button class="btn secondary" type="submit">✔️ {% translate "Закрыть обращение" %}</button></form>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

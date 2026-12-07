@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Сообщество" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Сообщество" %}</h1><p class="muted">{% translate "Спрашивайте, делитесь опытом и помогайте друг другу." %}</p></div></div>
+<div class="split">
+  <div class="grid grid-2">{% for s in sections %}
+    <a class="card" href="{% url 'community:section' s.slug %}" style="color:inherit;text-decoration:none"><div style="font-size:1.6rem">{{ s.icon }}</div><h2 style="margin:.25rem 0">{{ s.localized_name }}</h2><p class="muted" style="margin:0">{{ s.description }}</p><div class="meta" style="margin-top:.5rem">{% translate "Тем" %}: {{ s.topic_count }}{% if s.last %} · {{ s.last|timesince }} {% translate "назад" %}{% endif %}</div></a>
+  {% endfor %}</div>
+  <aside class="card"><h2>{% translate "Новые темы" %}</h2><ul class="list">{% for t in latest %}<li><a href="{{ t.get_absolute_url }}">{% if t.solved_post_id %}✅ {% endif %}{{ t.title }}</a><div class="meta">{{ t.section.localized_name }} · 💬 {{ t.reply_count }}</div></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul></aside>
+</div>
+<div class="alert info" style="margin-top:1rem">ℹ️ {% translate "Правила: уважение, без персональных данных других людей, без рекламы. Нарушения можно отправить модераторам кнопкой «Пожаловаться»." %}</div>
+{% endblock %}

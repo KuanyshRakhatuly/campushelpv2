@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ other.display_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="meta"><a href="{% url 'messaging:inbox' %}">← {% translate "Сообщения" %}</a></div><h1>{{ other.display_name }}</h1><div class="meta">{{ other.get_role_display }}{% if other.study_group %} · {{ other.study_group }}{% endif %}</div></div></div>
+<section class="card" style="max-width:820px">
+  <div class="chat" data-chat>{% for m in thread %}<div class="m{% if m.sender == user %} mine{% endif %}">{{ m.body }}<span class="t">{{ m.created_at|date:"d.m H:i" }}{% if m.sender == user and m.read_at %} · ✓✓{% endif %}</span></div>{% empty %}<p class="muted">{% translate "Начните переписку." %}</p>{% endfor %}<span id="bottom"></span></div>
+  <form method="post" style="display:flex;gap:.5rem;margin-top:.75rem">{% csrf_token %}<label class="sr-only" for="msg">{% translate "Сообщение" %}</label><textarea class="input" id="msg" name="body" rows="2" required maxlength="3000" placeholder="{% translate 'Напишите сообщение…' %}"></textarea><button class="btn" type="submit">{% translate "Отправить" %}</button></form>
+</section>
+{% endblock %}

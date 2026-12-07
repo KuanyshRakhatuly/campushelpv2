@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Уведомления" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Уведомления" %}</h1>
+<form method="post" action="{% url 'core:notifications_read' %}">{% csrf_token %}<button class="btn secondary" type="submit">{% translate "Отметить все прочитанными" %}</button></form></div>
+<div class="card"><ul class="list">{% for n in items %}
+<li class="row"><div class="grow">{% if not n.is_read %}<span class="badge new">{% translate "новое" %}</span> {% endif %}<a href="{% url 'core:notification_open' n.pk %}">{{ n.text }}</a></div><span class="meta">{{ n.created_at|date:"d.m.Y H:i" }}</span></li>
+{% empty %}<li class="empty"><span class="big">🔕</span>{% translate "Уведомлений нет." %}</li>{% endfor %}</ul></div>
+{% endblock %}

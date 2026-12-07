@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Обращения" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% if user.is_service_staff %}{% translate "Очередь обращений" %}{% else %}{% translate "Мои обращения" %}{% endif %}</h1>
+  {% if not user.is_service_staff %}<a class="btn" href="{% url 'helpdesk:create' %}">➕ {% translate "Новое обращение" %}</a>{% endif %}
+</div>
+<nav class="tabs" aria-label="{% translate 'Фильтр' %}">
+  {% if user.is_service_staff %}
+  <a href="?view=open" {% if view == 'open' %}aria-current="page"{% endif %}>{% translate "Открытые" %}</a>
+  <a href="?view=unassigned" {% if view == 'unassigned' %}aria-current="page"{% endif %}>{% translate "Без исполнителя" %}</a>
+  <a href="?view=mine" {% if view == 'mine' %}aria-current="page"{% endif %}>{% translate "Мои" %}</a>
+  <a href="?view=overdue" {% if view == 'overdue' %}aria-current="page"{% endif %}>{% translate "Просроченные" %}</a>
+  <a href="?view=all" {% if view == 'all' %}aria-current="page"{% endif %}>{% translate "Все" %}</a>
+  {% else %}
+  <a href="?view=all" {% if view == 'all' %}aria-current="page"{% endif %}>{% translate "Все" %}</a>
+  <a href="?view=open" {% if view == 'open' %}aria-current="page"{% endif %}>{% translate "Открытые" %}</a>
+  {% endif %}
+</nav>
+<form class="filters">
+  <input type="hidden" name="view" value="{{ view }}">
+  <input class="input" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Номер, тема или фамилия' %}" aria-label="{% translate 'Поиск' %}">
+  <select class="input" name="status" aria-label="{% translate 'Статус' %}"><option value="">{% translate "Любой статус" %}</option>{% for v, label in statuses %}<option value="{{ v }}" {% if v == status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="btn secondary" type="submit">{% translate "Применить" %}</button>
+</form>
+<div class="card table-wrap">
+  <table class="table">
+    <thead><tr><th>{% translate "Номер" %}</th><th>{% translate "Тема" %}</th><th>{% translate "Подразделение" %}</th>{% if user.is_service_staff %}<th>{% translate "Студент" %}</th><th>{% translate "Исполнитель" %}</th>{% endif %}<th>{% translate "Статус" %}</th><th>{% translate "Срок" %}</th></tr></thead>
+    <tbody>
+    {% for t in page %}
+      <tr>
+        <td><a href="{{ t.get_absolute_url }}"><strong>{{ t.number }}</strong></a></td>
+        <td><a href="{{ t.get_absolute_url }}">{{ t.subject|truncatechars:60 }}</a><div class="meta">{{ t.category.localized_name }}</div></td>
+        <td>{{ t.department.localized_name }}</td>
+        {% if user.is_service_staff %}<td>{{ t.author.display_name }}<div class="meta">{{ t.author.study_group }}</div></td><td>{{ t.assignee.display_name|default:"—" }}</td>{% endif %}
+        <td>{% include "includes/ticket_badges.html" %}</td>
+        <td class="meta">{% if t.is_open %}{{ t.due_at|date:"d.m H:i" }}{% else %}{{ t.resolved_at|date:"d.m.Y"|default:"—" }}{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7"><div class="empty"><span class="big">📭</span>{% translate "Обращений не найдено." %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

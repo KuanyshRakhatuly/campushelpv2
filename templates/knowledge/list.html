@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "База знаний" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "База знаний" %}</h1><p class="muted">{% translate "Ответы на частые вопросы — быстрее, чем ждать ответа службы." %}</p></div></div>
+<form class="filters"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Например: справка, стипендия, Wi-Fi' %}" aria-label="{% translate 'Поиск' %}" style="min-width:320px"><button class="btn" type="submit">{% translate "Найти" %}</button></form>
+<div class="chips" style="margin-bottom:1rem"><a class="chip" href="{% url 'knowledge:list' %}">{% translate "Все" %}</a>{% for d in departments %}<a class="chip" href="?department={{ d.code }}" {% if d.code == department %}style="border-color:var(--primary)"{% endif %}>{{ d.icon }} {{ d.localized_name }}</a>{% endfor %}</div>
+<div class="split">
+  <div class="card"><ul class="list">{% for a in articles %}
+    <li><a href="{{ a.get_absolute_url }}"><strong>{{ a.title }}</strong></a> <span class="badge">{{ a.language|upper }}</span><div class="meta">{{ a.summary }}</div><div class="meta">{% if a.department %}{{ a.department.localized_name }} · {% endif %}👁 {{ a.views }}{% if a.helpful_ratio is not None %} · 👍 {{ a.helpful_ratio }}%{% endif %}</div></li>
+  {% empty %}<li class="empty"><span class="big">🔎</span>{% translate "Ничего не найдено." %} <a href="{% url 'helpdesk:create' %}">{% translate "Создайте обращение" %}</a></li>{% endfor %}</ul></div>
+  <aside class="card"><h2>🔥 {% translate "Популярное" %}</h2><ul class="list">{% for a in popular %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% endfor %}</ul></aside>
+</div>
+{% endblock %}

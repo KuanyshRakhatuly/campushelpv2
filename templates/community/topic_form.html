@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Новая тема" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="meta"><a href="{% url 'community:section' section.slug %}">← {{ section.localized_name }}</a></div><h1>{% translate "Новая тема" %}</h1></div></div>
+<form method="post" class="card" style="max-width:760px">{% csrf_token %}{% include "includes/form.html" %}<div class="btn-row"><button class="btn" type="submit">{% translate "Опубликовать" %}</button></div></form>
+{% endblock %}

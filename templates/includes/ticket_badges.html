@@ -1,0 +1,1 @@
+{% load i18n %}<span class="badge {{ t.status }}">{{ t.get_status_display }}</span>{% if t.is_overdue %} <span class="badge overdue">{% translate "Просрочено" %}</span>{% endif %}{% if t.priority == 'high' or t.priority == 'urgent' %} <span class="badge {{ t.priority }}">{{ t.get_priority_display }}</span>{% endif %}

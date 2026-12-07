@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Главная" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Здравствуйте" %}, {{ user.first_name|default:user.username }}!</h1>
+    <p class="muted">{% if user.is_service_staff %}{{ user.department|default:"" }}{% else %}{{ user.faculty }}{% if user.study_group %} · {{ user.study_group }}{% endif %}{% endif %}</p>
+  </div>
+  {% if not user.is_service_staff %}<a class="btn" href="{% url 'helpdesk:create' %}">➕ {% translate "Новое обращение" %}</a>{% endif %}
+</div>
+
+{% if user.is_service_staff %}
+<div class="grid grid-4" style="margin-bottom:1rem">
+  <a class="stat" href="{% url 'helpdesk:list' %}?view=open"><div class="label">{% translate "Открытые" %}</div><div class="value">{{ queue_open }}</div></a>
+  <a class="stat danger" href="{% url 'helpdesk:list' %}?view=overdue"><div class="label">{% translate "Просрочены по SLA" %}</div><div class="value">{{ queue_overdue }}</div></a>
+  <a class="stat warn" href="{% url 'helpdesk:list' %}?view=unassigned"><div class="label">{% translate "Без исполнителя" %}</div><div class="value">{{ queue_unassigned }}</div></a>
+  <a class="stat" href="{% url 'helpdesk:list' %}?view=mine"><div class="label">{% translate "Назначены мне" %}</div><div class="value">{{ queue_mine }}</div></a>
+</div>
+{% endif %}
+
+<div class="split">
+  <div>
+    {% if user.is_service_staff %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Ближайшие сроки" %}</h2><a href="{% url 'helpdesk:list' %}">{% translate "Вся очередь" %} →</a></div>
+      {% if urgent %}<ul class="list">{% for t in urgent %}
+        <li class="row"><div class="grow"><a href="{{ t.get_absolute_url }}"><strong>{{ t.number }}</strong> · {{ t.subject }}</a><div class="meta">{{ t.category.localized_name }} · {% translate "срок" %} {{ t.due_at|date:"d.m H:i" }}</div></div>{% include "includes/ticket_badges.html" %}</li>
+      {% endfor %}</ul>{% else %}<div class="empty"><span class="big">✅</span>{% translate "Открытых обращений нет" %}</div>{% endif %}
+    </section>
+    {% else %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Мои открытые обращения" %} <span class="badge">{{ my_open_count }}</span></h2><a href="{% url 'helpdesk:list' %}">{% translate "Все" %} →</a></div>
+      {% if my_open %}<ul class="list">{% for t in my_open %}
+        <li class="row"><div class="grow"><a href="{{ t.get_absolute_url }}"><strong>{{ t.number }}</strong> · {{ t.subject }}</a><div class="meta">{{ t.department.localized_name }} · {% translate "ответ до" %} {{ t.due_at|date:"d.m H:i" }}</div></div>{% include "includes/ticket_badges.html" %}</li>
+      {% endfor %}</ul>{% else %}<div class="empty"><span class="big">📭</span>{% translate "Открытых обращений нет." %} {% translate "Решено обращений:" %} {{ my_resolved_count }}</div>{% endif %}
+    </section>
+    <section class="card">
+      <h2>{% translate "Быстрые действия" %}</h2>
+      <div class="chips">
+        <a class="chip" href="{% url 'helpdesk:create' %}?category=study-certificate">📄 {% translate "Заказать справку" %}</a>
+        <a class="chip" href="{% url 'helpdesk:catalog' %}">🏛️ {% translate "Куда обратиться?" %}</a>
+        <a class="chip" href="{% url 'knowledge:list' %}">📚 {% translate "Частые вопросы" %}</a>
+        <a class="chip" href="{% url 'community:index' %}">💬 {% translate "Спросить у студентов" %}</a>
+        <a class="chip" href="{% url 'messaging:inbox' %}">✉️ {% translate "Сообщения" %}</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card-head"><h2>📢 {% translate "Объявления" %}</h2><a href="{% url 'core:announcements' %}">{% translate "Все" %} →</a></div>
+      {% if announcements %}<ul class="list">{% for a in announcements %}
+        <li><div class="row"><strong>{% if a.is_pinned %}📌 {% endif %}{{ a.title }}</strong><span class="meta">{{ a.published_at|date:"d.m.Y" }}</span></div>
+        <div class="meta">{% if a.department %}{{ a.department.localized_name }} · {% endif %}{{ a.get_audience_display }}{% if a.audience_value %}: {{ a.audience_value }}{% endif %}</div>
+        <p style="margin:.35rem 0 0">{{ a.body|truncatechars:220 }}</p></li>
+      {% endfor %}</ul>{% else %}<p class="muted">{% translate "Пока нет объявлений." %}</p>{% endif %}
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>🔔 {% translate "Уведомления" %}</h2><a href="{% url 'core:notifications' %}">{% translate "Все" %}</a></div>
+      {% if notifications %}<ul class="list">{% for n in notifications %}<li><a href="{% url 'core:notification_open' n.pk %}">{{ n.text }}</a><div class="meta">{{ n.created_at|timesince }} {% translate "назад" %}</div></li>{% endfor %}</ul>
+      {% else %}<p class="muted">{% translate "Новых уведомлений нет." %}</p>{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>📚 {% translate "Популярное в базе знаний" %}</h2></div>
+      <ul class="list">{% for a in popular_articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>💬 {% translate "Обсуждают сейчас" %}</h2></div>
+      <ul class="list">{% for t in latest_topics %}<li><a href="{{ t.get_absolute_url }}">{{ t.title }}</a><div class="meta">{{ t.section.localized_name }}</div></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

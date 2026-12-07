@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Вход" %}{% endblock %}
+{% block anon %}
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <div class="brand" style="padding:0"><span class="brand-logo" aria-hidden="true">🎓</span> CampusHelp</div>
+    <div>
+      <h1>{% translate "Единое окно поддержки студентов" %}</h1>
+      <ul>
+        <li>{% translate "Обращения в деканат, общежитие, бухгалтерию и IT — в одном месте" %}</li>
+        <li>{% translate "Прозрачные сроки ответа и статус в реальном времени" %}</li>
+        <li>{% translate "База знаний и сообщество студентов" %}</li>
+        <li>Қазақша · Русский · English</li>
+      </ul>
+    </div>
+    <small style="opacity:.8">{% translate "Учебный проект курса «Управление ИТ-проектами», 2026" %}</small>
+  </section>
+  <section class="auth-form">
+    <div class="box">
+      <form action="{% url 'set_language' %}" method="post" class="lang-switch" style="width:max-content;margin-bottom:1.5rem">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% get_current_language as LANG %}{% get_available_languages as LANGUAGES %}
+        {% for code, name in LANGUAGES %}<button type="submit" name="language" value="{{ code }}" aria-pressed="{% if code == LANG %}true{% else %}false{% endif %}">{{ code|upper }}</button>{% endfor %}
+      </form>
+      <h2 style="font-size:1.5rem">{% translate "Вход в систему" %}</h2>
+      <p class="muted">{% translate "Используйте учётную запись университета." %}</p>
+      {% if form.errors %}<div class="alert error" role="alert">{% translate "Неверный логин или пароль." %}</div>{% endif %}
+      <form method="post">{% csrf_token %}
+        <div class="field"><label for="id_username">{% translate "Логин" %}</label><input type="text" name="username" id="id_username" autocomplete="username" required autofocus></div>
+        <div class="field"><label for="id_password">{% translate "Пароль" %}</label><input type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn" type="submit" style="width:100%;justify-content:center">{% translate "Войти" %}</button>
+      </form>
+      {% if demo_mode %}
+      <div class="alert info" style="margin-top:1.25rem"><strong>{% translate "Демо-доступ" %}</strong><br>
+        {% translate "Студент" %}: <code>student</code> · {% translate "Сотрудник деканата" %}: <code>dean</code> · {% translate "Администратор" %}: <code>admin</code><br>
+        {% translate "Пароль для всех" %}: <code>campus-demo-2026</code></div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% load static i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusHelp{% endblock %} · CampusHelp</title>
+  <meta name="description" content="{% translate 'Единое окно поддержки студентов' %}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#content">{% translate "Перейти к содержимому" %}</a>
+{% if user.is_authenticated %}
+<div class="layout">
+  <aside class="sidebar" aria-label="{% translate 'Основное меню' %}">
+    <a class="brand" href="{% url 'core:home' %}"><span class="brand-logo" aria-hidden="true">🎓</span> CampusHelp</a>
+    {% with path=request.path %}
+    <nav class="nav">
+      <a href="{% url 'core:home' %}" {% if path == '/' %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">🏠</span>{% translate "Главная" %}</a>
+      <div class="nav-section">{% translate "Поддержка" %}</div>
+      <a href="{% url 'helpdesk:list' %}" {% if path|slice:':9' == '/tickets/' and 'services' not in path and 'stats' not in path and 'new' not in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">📨</span>{% if user.is_service_staff %}{% translate "Очередь обращений" %}{% else %}{% translate "Мои обращения" %}{% endif %}</a>
+      {% if not user.is_service_staff %}<a href="{% url 'helpdesk:create' %}" {% if 'tickets/new' in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">➕</span>{% translate "Новое обращение" %}</a>{% endif %}
+      <a href="{% url 'helpdesk:catalog' %}" {% if 'tickets/services' in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">🏛️</span>{% translate "Службы вуза" %}</a>
+      <a href="{% url 'knowledge:list' %}" {% if path|slice:':4' == '/kb/' %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">📚</span>{% translate "База знаний" %}</a>
+      <div class="nav-section">{% translate "Общение" %}</div>
+      <a href="{% url 'community:index' %}" {% if path|slice:':11' == '/community/' %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">💬</span>{% translate "Сообщество" %}</a>
+      <a href="{% url 'messaging:inbox' %}" {% if path|slice:':10' == '/messages/' %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">✉️</span>{% translate "Сообщения" %}{% if unread_messages %}<span class="count">{{ unread_messages }}</span>{% endif %}</a>
+      <a href="{% url 'accounts:directory' %}" {% if 'accounts/people' in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">👥</span>{% translate "Люди" %}</a>
+      <a href="{% url 'core:announcements' %}" {% if 'announcements' in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">📢</span>{% translate "Объявления" %}</a>
+      {% if user.is_service_staff %}
+      <div class="nav-section">{% translate "Управление" %}</div>
+      <a href="{% url 'helpdesk:stats' %}" {% if 'tickets/stats' in path %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">📊</span>{% translate "Аналитика" %}</a>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}"><span class="ico" aria-hidden="true">⚙️</span>{% translate "Администрирование" %}</a>{% endif %}
+      {% endif %}
+    </nav>
+    {% endwith %}
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="{% translate 'Меню' %}">☰</button>
+      <form class="search" action="{% url 'core:search' %}" role="search">
+        <label class="sr-only" for="global-search">{% translate "Поиск" %}</label>
+        <input id="global-search" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% translate 'Поиск по базе знаний, сообществу и обращениям' %}">
+      </form>
+      <div class="spacer"></div>
+      <form action="{% url 'set_language' %}" method="post" class="lang-switch" aria-label="{% translate 'Язык интерфейса' %}">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% get_available_languages as LANGUAGES %}
+        {% for code, name in LANGUAGES %}<button type="submit" name="language" value="{{ code }}" aria-pressed="{% if code == LANG %}true{% else %}false{% endif %}" title="{{ name }}">{{ code|upper }}</button>{% endfor %}
+      </form>
+      <a class="icon-btn" href="{% url 'core:notifications' %}" aria-label="{% translate 'Уведомления' %}">🔔{% if unread_notifications %}<span class="dot">{{ unread_notifications }}</span>{% endif %}</a>
+      <a class="user-chip" href="{% url 'accounts:profile' %}"><span class="avatar" aria-hidden="true">{{ user.first_name|first|default:user.username|first|upper }}{{ user.last_name|first|upper }}</span><span class="name">{{ user.display_name }}</span></a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary sm" type="submit">{% translate "Выйти" %}</button></form>
+    </header>
+    <main id="content" class="content">
+      {% for message in messages %}<div class="alert {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+  <main id="content">{% block anon %}{% endblock %}</main>
+{% endif %}
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

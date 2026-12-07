@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Новое обращение" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Новое обращение" %}</h1><p class="muted">{% translate "Опишите вопрос — мы направим его в нужную службу и покажем срок ответа." %}</p></div></div>
+<div class="split">
+  <form method="post" enctype="multipart/form-data" class="card" data-ticket-form data-kb-url="{% url 'knowledge:suggest_api' %}" data-classify-url="{% url 'helpdesk:classify_api' %}" data-hours-label="{% translate 'ч' %}">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="alert error">{{ error }}</div>{% endfor %}
+    {% include "includes/field.html" with field=form.subject %}
+    <div class="hint-box" data-kb-hints hidden aria-live="polite">
+      <strong>💡 {% translate "Возможно, ответ уже есть:" %}</strong>
+      <ul data-kb-list style="margin:.4rem 0 0;padding-left:1.1rem"></ul>
+    </div>
+    {% include "includes/field.html" with field=form.description %}
+    {% include "includes/field.html" with field=form.category %}
+    <div class="hint-box" data-ai-hint hidden aria-live="polite">
+      <span class="badge ai">{% translate "Подсказка" %}</span> {% translate "Похоже, это:" %} <strong data-ai-label></strong>
+      <button type="button" class="btn ghost sm" data-ai-apply>{% translate "Выбрать" %}</button>
+      <div class="meta">{% translate "Подсказку формирует автоматический классификатор. Сотрудник проверит и при необходимости перенаправит обращение." %}</div>
+    </div>
+    <div class="grid grid-2">
+      {% include "includes/field.html" with field=form.priority %}
+      {% include "includes/field.html" with field=form.attachment %}
+    </div>
+    <div class="btn-row"><button class="btn" type="submit">{% translate "Отправить обращение" %}</button><a class="btn secondary" href="{% url 'helpdesk:list' %}">{% translate "Отмена" %}</a></div>
+  </form>
+  <aside>
+    <div class="card">
+      <h2>{% translate "Службы и сроки ответа" %}</h2>
+      <ul class="list">{% for d in departments %}<li><strong>{{ d.icon }} {{ d.localized_name }}</strong>
+        <div class="meta">{% for c in d.categories.all %}{{ c.localized_name }} — {{ c.sla_hours }} {% translate "ч" %}{% if not forloop.last %}; {% endif %}{% endfor %}</div></li>{% endfor %}</ul>
+    </div>
+    <div class="alert warning">🔒 {% translate "Не указывайте ИИН, номера карт и пароли — сотрудник запросит их при необходимости." %}</div>
+  </aside>
+</div>
+{% endblock %}

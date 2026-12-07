@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ person.display_name }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem"><span class="avatar lg">{{ person.first_name|first|upper }}{{ person.last_name|first|upper }}</span>
+  <div><h1 style="font-size:1.3rem">{{ person.display_name }}</h1><div class="meta">{{ person.get_role_display }}{% if person.department %} · {{ person.department.localized_name }}{% endif %}</div></div></div>
+  {% if person.bio %}<p>{{ person.bio }}</p>{% endif %}
+  <dl class="kv">{% if person.faculty %}<dt>{% translate "Факультет" %}</dt><dd>{{ person.faculty }}</dd>{% endif %}{% if person.study_group %}<dt>{% translate "Группа" %}</dt><dd>{{ person.study_group }}</dd>{% endif %}</dl>
+  {% if person != user %}<form method="post" action="{% url 'messaging:start' person.username %}" style="margin-top:1rem">{% csrf_token %}<button class="btn" type="submit">✉️ {% translate "Написать сообщение" %}</button></form>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Сообщения" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Сообщения" %}</h1><a class="btn secondary" href="{% url 'accounts:directory' %}">👥 {% translate "Найти собеседника" %}</a></div>
+<div class="card"><ul class="list">{% for it in items %}
+  <li><a class="row" href="{{ it.conv.get_absolute_url }}" style="color:inherit;text-decoration:none"><span class="avatar" aria-hidden="true">{{ it.other.first_name|first|upper }}{{ it.other.last_name|first|upper }}</span><div class="grow"><strong>{{ it.other.display_name }}</strong><div class="meta truncate">{% if it.last %}{% if it.last.sender == user %}{% translate "Вы" %}: {% endif %}{{ it.last.body|truncatechars:80 }}{% endif %}</div></div>{% if it.unread %}<span class="badge new">{{ it.unread }}</span>{% endif %}<span class="meta">{{ it.conv.updated_at|date:"d.m H:i" }}</span></a></li>
+{% empty %}<li class="empty"><span class="big">✉️</span>{% translate "Переписок пока нет. Найдите однокурсника или сотрудника в разделе «Люди»." %}</li>{% endfor %}</ul></div>
+{% endblock %}

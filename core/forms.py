@@ -1,0 +1,10 @@
+from django import forms
+
+from .models import Announcement
+
+
+class AnnouncementForm(forms.ModelForm):
+    class Meta:
+        model = Announcement
+        fields = ["title", "body", "audience", "audience_value", "department", "is_pinned"]
+        widgets = {"body": forms.Textarea(attrs={"rows": 6})}

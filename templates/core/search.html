@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Поиск" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Поиск" %}{% if q %}: «{{ q }}»{% endif %}</h1></div>
+{% if not q %}<div class="card empty">{% translate "Введите запрос в строке поиска вверху." %}</div>{% else %}
+<div class="grid grid-3">
+  <section class="card"><h2>📚 {% translate "База знаний" %}</h2><ul class="list">{% for a in results.articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><div class="meta">{{ a.summary|truncatechars:90 }}</div></li>{% empty %}<li class="muted">{% translate "Ничего не найдено" %}</li>{% endfor %}</ul></section>
+  <section class="card"><h2>💬 {% translate "Сообщество" %}</h2><ul class="list">{% for t in results.topics %}<li><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></li>{% empty %}<li class="muted">{% translate "Ничего не найдено" %}</li>{% endfor %}</ul></section>
+  <section class="card"><h2>📨 {% translate "Обращения" %}</h2><ul class="list">{% for t in results.tickets %}<li><a href="{{ t.get_absolute_url }}">{{ t.number }} · {{ t.subject }}</a></li>{% empty %}<li class="muted">{% translate "Ничего не найдено" %}</li>{% endfor %}</ul></section>
+</div>
+<p class="muted" style="margin-top:1rem">{% translate "Не нашли ответ?" %} <a href="{% url 'helpdesk:create' %}">{% translate "Создайте обращение" %}</a></p>
+{% endif %}
+{% endblock %}

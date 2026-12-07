@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Люди" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Люди" %}</h1></div>
+<form class="filters"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Имя, группа или факультет' %}" aria-label="{% translate 'Поиск' %}"><button class="btn secondary" type="submit">{% translate "Найти" %}</button></form>
+<div class="card"><ul class="list">{% for p in page %}
+<li class="row"><span class="avatar" aria-hidden="true">{{ p.first_name|first|upper }}{{ p.last_name|first|upper }}</span><div class="grow"><a href="{% url 'accounts:public_profile' p.username %}"><strong>{{ p.display_name }}</strong></a><div class="meta">{{ p.get_role_display }}{% if p.study_group %} · {{ p.study_group }}{% endif %}{% if p.department %} · {{ p.department.localized_name }}{% endif %}</div></div>
+{% if p != user %}<form method="post" action="{% url 'messaging:start' p.username %}">{% csrf_token %}<button class="btn secondary sm" type="submit">✉️ {% translate "Написать" %}</button></form>{% endif %}</li>
+{% empty %}<li class="empty">{% translate "Никого не найдено." %}</li>{% endfor %}</ul></div>
+{% include "includes/pagination.html" %}
+{% endblock %}

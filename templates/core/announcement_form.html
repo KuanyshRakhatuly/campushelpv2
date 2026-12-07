@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Новое объявление" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Новое объявление" %}</h1></div>
+<form method="post" class="card" style="max-width:720px">{% csrf_token %}{% include "includes/form.html" %}
+<div class="btn-row"><button class="btn" type="submit">{% translate "Опубликовать" %}</button><a class="btn secondary" href="{% url 'core:announcements' %}">{% translate "Отмена" %}</a></div></form>
+{% endblock %}
