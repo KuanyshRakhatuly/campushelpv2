@@ -25,7 +25,7 @@
 | Репозиторий | `main` защищена: только PR, обязательные проверки CI, линейная история | шаги ниже (настраивается в GitHub) |
 | Типы задач | История, Баг, Инцидент — шаблоны с обязательными полями | `.github/ISSUE_TEMPLATE/` |
 | Статусы (колонки) | To Do → In Progress (WIP ≤ 2) → Review (WIP ≤ 2) → Done; `blocked` — флаг | метки `status: …`, [ЛЗ 9](../09-sprints/README.md) |
-| Кастомные поля | эпик, релиз, MoSCoW, story points — метками; вехи R2/R3 — GitHub Milestones | `python pm/setup_workspace.py OWNER/REPO` |
+| Кастомные поля | эпик, релиз, MoSCoW, story points — метками; вехи R2/R3 — GitHub Milestones | `python -m pm.setup_workspace OWNER/REPO` |
 | Доска | GitHub Projects: представление Board + таблица по релизам; либо доска в дашборде (`pm/dashboard.py`, вкладка «Поток») | — |
 | Вики | `docs/` в репозитории (версионируется вместе с кодом) | `docs/README.md` |
 | Ветки | `feat/CH-22-login-throttle`, `fix/CH-51-...`, `docs/...`, `chore/...` | — |
@@ -36,9 +36,9 @@
 
 ```bash
 # 1. метки и вехи
-GITHUB_TOKEN=... python pm/setup_workspace.py OWNER/campushelp
+GITHUB_TOKEN=... python -m pm.setup_workspace OWNER/campushelp
 # 2. бэклог в issues
-GITHUB_TOKEN=... python pm/backlog_to_issues.py OWNER/campushelp --only-status "To Do" --milestone-map "R2=1,R3=2"
+GITHUB_TOKEN=... python -m pm.backlog_to_issues OWNER/campushelp --only-status "To Do" --milestone-map "R2=1,R3=2"
 ```
 
 3. *Settings → Branches → Add rule* для `main`: Require a pull request, Require status checks (`Lint + unit/integration tests`, `E2E`, `Secrets + dependency audit`, `Docker image + smoke + SBOM`), Require linear history. Для соло-проекта число обязательных ревью = 0: самоодобрение GitHub не позволяет, а правило о PR и проверках остаётся.

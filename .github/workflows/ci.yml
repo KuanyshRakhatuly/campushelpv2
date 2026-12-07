@@ -40,6 +40,13 @@ jobs:
         run: |
           ruff check . --output-format=github
           ruff format --check .
+      - name: Translations complete and committed (kk, en)
+        # извлекаем строки заново и собираем .po/.mo; если что-то не переведено
+        # или забыли закоммитить — скрипт или git diff упадут
+        run: |
+          python scripts/i18n_extract.py
+          python scripts/i18n_build.py
+          git diff --exit-code -- locale
       - name: Migrations are committed
         run: python manage.py makemigrations --check --dry-run
       - name: Django deploy checks (prod settings)

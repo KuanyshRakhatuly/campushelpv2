@@ -3,7 +3,7 @@
     pip install -r requirements-pm.txt
     streamlit run pm/dashboard.py
     # с реальными данными GitHub:
-    GITHUB_TOKEN=... python pm/export_github.py OWNER/REPO && streamlit run pm/dashboard.py
+    GITHUB_TOKEN=... python -m pm.export_github OWNER/REPO && streamlit run pm/dashboard.py
 
 Источники: снимок GitHub (pm/data/github/*), CSV-артефакты из docs/ (вехи, бюджет, RAID,
 зависимости, портфель), throughput для Монте-Карло (pm/data/throughput_*.csv).
@@ -66,7 +66,7 @@ snap = load(snap_dir) if snap_dir else None
 st.caption(
     f"Снимок GitHub: `{snap_dir.name if snap_dir else '—'}` · обновлён {dt.datetime.fromtimestamp(snap_dir.stat().st_mtime):%d.%m.%Y %H:%M}"
     if snap_dir
-    else "Снимок GitHub не найден — разделы «Поток» и «DORA» пусты. Выполни: python pm/export_github.py OWNER/REPO"
+    else "Снимок GitHub не найден — разделы «Поток» и «DORA» пусты. Выполни: python -m pm.export_github OWNER/REPO"
 )
 
 tabs = st.tabs(["Вехи и прогноз", "Поток", "DORA", "Бюджет", "Риски", "Зависимости", "Портфель (WSJF)"])
@@ -127,7 +127,7 @@ with tabs[1]:
         st.subheader("Стареющие задачи")
         st.dataframe(pd.DataFrame(metrics.aging_wip(items, now), columns=["#", "задача", "дней в работе"]).round(1), hide_index=True)
     else:
-        missing("снимок GitHub", "python pm/export_github.py OWNER/REPO")
+        missing("снимок GitHub", "python -m pm.export_github OWNER/REPO")
 
 with tabs[2]:
     if snap:
@@ -142,7 +142,7 @@ with tabs[2]:
         st.json(r["levels"])
         st.caption("Уровни — ориентиры DORA 2024 по вторичным источникам; сверить на dora.dev/research.")
     else:
-        missing("снимок GitHub", "python pm/export_github.py OWNER/REPO")
+        missing("снимок GitHub", "python -m pm.export_github OWNER/REPO")
 
 with tabs[3]:
     budget = read_csv("budget")

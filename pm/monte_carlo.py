@@ -4,7 +4,7 @@
 недели из истории (с возвращением) и считаем, за сколько недель закроем N элементов бэклога.
 Получаем распределение сроков вместо одной даты.
 
-    python pm/monte_carlo.py --throughput pm/data/throughput_djangoproject.csv --items 17 --start 2026-12-14
+    python -m pm.monte_carlo --throughput pm/data/throughput_djangoproject.csv --items 17 --start 2026-12-14
 """
 
 from __future__ import annotations

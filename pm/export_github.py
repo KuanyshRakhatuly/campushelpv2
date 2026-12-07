@@ -1,6 +1,6 @@
 """Выгрузка данных проекта из GitHub в JSON-снимок (вход для DORA, метрик потока, статус-бота, дашборда).
 
-    GITHUB_TOKEN=... python pm/export_github.py OWNER/REPO
+    GITHUB_TOKEN=... python -m pm.export_github OWNER/REPO
     → pm/data/github/OWNER_REPO/{issues,issue_events,pulls,commits,ci_runs,cd_runs,deployments}.json
 
 Снимок кладётся в git: метрики в отчётах воспроизводимы и «выгружены из инструмента, а не придуманы».

@@ -2,7 +2,7 @@
 
 1. Сохрани текст каждой вакансии в docs/01-market-and-case/vacancies/NN-компания.txt
    (первая строка — ссылка на вакансию и дата).
-2. python pm/vacancy_frequency.py → docs/01-market-and-case/frequency.md
+2. python -m pm.vacancy_frequency → docs/01-market-and-case/frequency.md
 
 Список навыков — SKILLS ниже; дополни своими, если в вакансиях встречается что-то ещё.
 """

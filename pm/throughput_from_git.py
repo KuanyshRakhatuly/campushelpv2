@@ -5,10 +5,10 @@
 один такой коммит = один влитый PR = один завершённый элемент работы.
 
     git clone --bare --filter=blob:none https://github.com/django/djangoproject.com.git /tmp/dp.git
-    python pm/throughput_from_git.py /tmp/dp.git --since 2025-12-01 --until 2026-11-30 \
+    python -m pm.throughput_from_git /tmp/dp.git --since 2025-12-01 --until 2026-11-30 \
         --out pm/data/throughput_djangoproject.csv
     # для своего репозитория после спринтов:
-    python pm/throughput_from_git.py . --since 2026-11-01 --out pm/data/throughput_campushelp.csv
+    python -m pm.throughput_from_git . --since 2026-11-01 --out pm/data/throughput_campushelp.csv
 """
 
 from __future__ import annotations

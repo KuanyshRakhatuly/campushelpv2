@@ -71,3 +71,12 @@ def test_notification_open_rejects_external_redirect(login, student, url):
 def test_notification_open_follows_local_url(login, student):
     note = student.notifications.create(text="x", url="/kb/")
     assert login(student).get(reverse("core:notification_open", args=[note.pk]))["Location"] == "/kb/"
+
+
+def test_seed_demo_refuses_without_demo_mode(db, settings):
+    """Постмортем-находка: seed_demo создаёт admin с известным паролем — на проде запрещено."""
+    from django.core.management import CommandError, call_command
+
+    settings.DEMO_MODE = False
+    with pytest.raises(CommandError, match="DEMO_MODE=1"):
+        call_command("seed_demo", verbosity=0)

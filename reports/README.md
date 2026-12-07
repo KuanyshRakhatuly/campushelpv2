@@ -29,7 +29,7 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | knowledge/views.py | 72 % |
 | helpdesk/views.py | **67 %** ← слабое место: статистика и вложения покрыты частично |
 
-## Дефекты, найденные тестами (до релиза)
+## Дефекты, найденные до релиза
 
 | # | Дефект | Как найден | Исправление |
 |---|---|---|---|
@@ -38,6 +38,9 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | 3 | Open redirect: `/\evil.com` проходил проверку `startswith("/")`; `next` в «прочитать все» не проверялся | новые тесты в `test_portal.py` / `test_social.py` | `url_has_allowed_host_and_scheme` (Django) |
 | 4 | Закреплённые темы не поднимались наверх: с Django 3.1 `Meta.ordering` не работает в запросах с `annotate(Count)` | тест на пагинацию с `-W error::UnorderedObjectListWarning` | явный `order_by` |
 | 5 | Логин в prod-режиме по http://localhost давал CSRF 403 (Secure-cookie) | ручной прогон через gunicorn | переменная `DJANGO_SECURE_COOKIES` |
+| 6 | `seed_demo` можно было запустить на проде: он создаёт суперпользователя `admin` с публично известным демо-паролем | ревью при написании runbook (ЛЗ 11) | отказ без `DEMO_MODE=1`, тест `test_seed_demo_refuses_without_demo_mode` |
+| 7 | Сборка переводов недетерминирована: `set` в `i18n_build.py` менял порядок строк в `.po` от запуска к запуску | новый CI-гейт `git diff --exit-code -- locale` | кортеж вместо `set` |
+| 8 | Команды `python pm/<скрипт>.py` из документации падали с `ModuleNotFoundError: pm` | ручной прогон команд из docs | запуск `python -m pm.<скрипт>`; в CI уже было так |
 
 ## Принятые предупреждения `check --deploy`
 

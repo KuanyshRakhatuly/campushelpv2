@@ -1,8 +1,8 @@
 """Отчёты по метрикам потока (ЛЗ 9) и DORA (ЛЗ 10) из снимка GitHub, с графиками.
 
-    python pm/report_metrics.py flow --snapshot pm/data/github/OWNER_REPO \
+    python -m pm.report_metrics flow --snapshot pm/data/github/OWNER_REPO \
         --sprint "Спринт 1:2026-12-08:2026-12-14" --sprint "Спринт 2:2026-12-15:2026-12-21" --out docs/09-sprints
-    python pm/report_metrics.py dora --snapshot pm/data/github/OWNER_REPO --since 2026-11-01 --out docs/10-cicd-dora
+    python -m pm.report_metrics dora --snapshot pm/data/github/OWNER_REPO --since 2026-11-01 --out docs/10-cicd-dora
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ def flow_report(snapshot_dir: str, sprints: list[str], out: Path) -> str:
     md = [
         "# Метрики потока по спринтам",
         "",
-        f"Источник: снимок GitHub `{snapshot_dir}` (выгружен `pm/export_github.py`). Пересчитать: `python pm/report_metrics.py flow ...`.",
+        f"Источник: снимок GitHub `{snapshot_dir}` (выгружен `pm/export_github.py`). Пересчитать: `python -m pm.report_metrics flow ...`.",
         "",
         "| Спринт | Throughput | Cycle time, ср. (дн.) | Cycle time P85 (дн.) | Lead time, ср. (дн.) | WIP на конец | Где копится работа (дн. в состоянии) |",
         "|---|---|---|---|---|---|---|",

@@ -4,7 +4,7 @@
     WSJF = Cost of Delay / размер работы
 Оценки — относительные, по шкале Фибоначчи (1, 2, 3, 5, 8, 13, 20), каждая колонка оценивается отдельно.
 
-    python pm/wsjf.py docs/14-portfolio/portfolio.csv
+    python -m pm.wsjf docs/14-portfolio/portfolio.csv
 """
 
 from __future__ import annotations

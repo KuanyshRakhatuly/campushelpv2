@@ -1,6 +1,7 @@
 from datetime import timedelta
 
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
@@ -21,6 +22,10 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **opts):
+        # Демо-данные создают суперпользователя admin с публично известным паролем (DEMO_PASSWORD).
+        # Случайный запуск на проде = открытая админка, поэтому без явного DEMO_MODE=1 отказываемся.
+        if not settings.DEMO_MODE:
+            raise CommandError("seed_demo создаёт учётки с известным паролем. Запуск разрешён только при DEMO_MODE=1 (демо-стенд).")
         if opts["reset"]:
             TicketEvent.objects.all().delete()
             TicketMessage.objects.all().delete()

@@ -15,7 +15,7 @@ import polib
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCALE = ROOT / "locale"
-NATIVE = {"Қазақша", "Русский", "English"}  # названия языков не переводятся
+NATIVE = ("Қазақша", "Русский", "English")  # названия языков не переводятся; кортеж, а не set — порядок в .po стабилен
 PLACEHOLDER = re.compile(r"%\(\w+\)s")
 
 msgids = [m for m in json.loads((LOCALE / "msgids.json").read_text(encoding="utf-8")) if m not in NATIVE]

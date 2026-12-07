@@ -4,9 +4,9 @@
 АВТОМАТИЧЕСКАЯ проверка: каждое число и номер задачи в тексте модели должны быть в фактах →
 отчёт + строка в журнале проверки. Без LLM отчёт строится только из фактов.
 
-    python pm/status_bot.py --snapshot pm/data/github/OWNER_REPO --days 7
-    python pm/status_bot.py --snapshot ... --llm-base-url http://localhost:11434/v1 --llm-model qwen2.5:7b
-    GITHUB_TOKEN=... python pm/status_bot.py ... --post-issue OWNER/REPO   # опубликовать как issue
+    python -m pm.status_bot --snapshot pm/data/github/OWNER_REPO --days 7
+    python -m pm.status_bot --snapshot ... --llm-base-url http://localhost:11434/v1 --llm-model qwen2.5:7b
+    GITHUB_TOKEN=... python -m pm.status_bot ... --post-issue OWNER/REPO   # опубликовать как issue
 
 Что НЕЛЬЗЯ передавать модели — см. docs/13-ai-assistant/README.md (раздел «Данные»). Сюда попадают
 только номера и заголовки задач, статусы CI и счётчики; содержимое обращений студентов — никогда.

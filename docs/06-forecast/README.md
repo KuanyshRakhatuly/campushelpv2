@@ -10,7 +10,7 @@
 ## Что посчитано и на каких данных — честно
 
 ```
-python pm/monte_carlo.py --throughput pm/data/throughput_djangoproject.csv --items 17 --start 2026-12-14
+python -m pm.monte_carlo --throughput pm/data/throughput_djangoproject.csv --items 17 --start 2026-12-14
 История: 52 нед., среднее 4.92, медиана 4, нулевых недель 6
 N = 17, прогонов 10000, старт 2026-12-14
   P50: ≤ 4 нед. → к 10.01.2027
@@ -28,9 +28,9 @@ N = 17, прогонов 10000, старт 2026-12-14
 Поэтому для плана используется оценка по ёмкости ([capacity.md](../05-wbs-release/capacity.md)): R2-Must ≈ 6 недель, весь R2 ≈ 18 недель. **Через 3 недели работы над R2** пересчитай прогноз на своих данных:
 
 ```bash
-python pm/export_github.py ВАШ_ЛОГИН/campushelp          # снимок issues
-python pm/report_metrics.py flow --repo ВАШ_ЛОГИН/campushelp   # throughput по неделям
-python pm/monte_carlo.py --throughput pm/data/throughput_campushelp.csv --items <осталось> --start <понедельник>
+# throughput = коммиты в main без bump/merge; при squash-merge 1 коммит = 1 влитый PR = 1 история
+python -m pm.throughput_from_git . --since 2026-12-14 --out pm/data/throughput_campushelp.csv
+python -m pm.monte_carlo --throughput pm/data/throughput_campushelp.csv --items <осталось историй> --start <понедельник>
 ```
 
 С 3 неделями истории разброс будет широким. Это нормально: честный широкий интервал лучше точной, но выдуманной даты.

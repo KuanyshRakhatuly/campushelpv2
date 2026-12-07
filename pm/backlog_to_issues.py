@@ -1,7 +1,7 @@
 """Перенос бэклога из docs/04-backlog/backlog.csv в GitHub Issues (ЛЗ 4: «бэклог в трекере»).
 
-    GITHUB_TOKEN=... python pm/backlog_to_issues.py OWNER/REPO --dry-run   # сначала посмотреть
-    GITHUB_TOKEN=... python pm/backlog_to_issues.py OWNER/REPO --only-status "To Do"
+    GITHUB_TOKEN=... python -m pm.backlog_to_issues OWNER/REPO --dry-run   # сначала посмотреть
+    GITHUB_TOKEN=... python -m pm.backlog_to_issues OWNER/REPO --only-status "To Do"
 
 Создаёт issue на каждую историю: метки эпика, релиза, MoSCoW и «sp: N», текст — критерии приёмки.
 Повторный запуск пропускает истории, issue для которых уже есть (поиск по префиксу «CH-NN»).

@@ -193,6 +193,9 @@ def build() -> Path:
         e[f"{col}7"].number_format = "0.00"
     e["A10"].alignment = Alignment(wrap_text=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    # openpyxl пишет формулы без вычисленных значений: просим Excel/LibreOffice пересчитать всё при открытии,
+    # иначе в просмотрщиках без движка формул ячейки будут пустыми.
+    wb.calculation.fullCalcOnLoad = True
     wb.save(OUT)
     return OUT
 
