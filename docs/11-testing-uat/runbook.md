@@ -4,13 +4,15 @@
 
 ## Архитектура за 30 секунд
 
-`docker compose` поднимает три сервиса:
+`docker compose` описывает три сервиса:
 
 | Сервис | Что это | Данные |
 |---|---|---|
 | `db` | PostgreSQL 17 | том `pgdata` |
 | `web` | Django + gunicorn, порт 8000 | вложения в томе `media` |
-| `uptime-kuma` | мониторинг | том `kuma` |
+| `uptime-kuma` | мониторинг; запускается с профилем: `docker compose --profile monitoring up -d`, далее http://localhost:3001 | том `kuma` |
+
+**Перед продом обязательно** (в репозитории `docker-compose.yml` настроен как демо-стенд): в файле `.env` рядом с compose задать свои `DJANGO_SECRET_KEY` (≥ 50 случайных символов) и `POSTGRES_PASSWORD`. В `web` поставить `DEMO_MODE: "0"` и `DJANGO_SECURE_COOKIES: "1"`. `DJANGO_ALLOWED_HOSTS` и `DJANGO_CSRF_TRUSTED_ORIGINS` — свой домен; HTTPS — на reverse proxy (nginx / Caddy). Проверка: `docker compose exec web python manage.py check --deploy`.
 
 Проверка живости: `GET /healthz` → `{"status":"ok"}`. Если база недоступна — 503 и `{"status":"db_unavailable"}`.
 

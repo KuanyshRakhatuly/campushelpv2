@@ -46,7 +46,12 @@ def main() -> None:
         rows.append((skill, len(hits) / len(texts), hits))
     rows.sort(key=lambda r: -r[1])
     band = lambda share: "≥ 50 %" if share >= 0.5 else ("20–50 %" if share >= 0.2 else "< 20 %")  # noqa: E731
-    lines = [f"# Частота требований в {len(texts)} вакансиях", "", "| Навык | Доля вакансий | Группа | Где встречается |", "|---|---|---|---|"]
+    lines = [
+        f"# Частота требований в {len(texts)} вакансиях",
+        "",
+        "| Навык | Доля вакансий | Группа | Где встречается |",
+        "|---|---|---|---|",
+    ]
     lines += [f"| {s} | {share:.0%} | {band(share)} | {', '.join(h)} |" for s, share, h in rows]
     lines += ["", "Источники — первая строка каждого файла в `vacancies/`."]
     (DIR / "frequency.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

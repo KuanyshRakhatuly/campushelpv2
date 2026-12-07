@@ -62,7 +62,7 @@ python -m pm.report_metrics dora --snapshot pm/data/github/ЛОГИН_campushelp
 
 | Проверка | Результат | Источник |
 |---|---|---|
-| Тесты | 40 unit/integration + 2 e2e — зелёные, покрытие 89 % | локальный прогон, [reports/README.md](../../reports/README.md) |
+| Тесты | 48 unit/integration + 49 статических стражей + 2 e2e — зелёные, покрытие 89 % | локальный прогон, [reports/README.md](../../reports/README.md) |
 | pip-audit | 0 известных уязвимостей | [reports/pip-audit.txt](../../reports/pip-audit.txt) |
 | Нагрузка | p95 526 мс при 200 клиентах (SQLite, локально) | [reports/load-test.md](../../reports/load-test.md) |
 | Найдено и исправлено до релиза | 8 дефектов (открытый редирект, CSRF-403 в прод-режиме, seed_demo на проде и др.) | [reports/README.md](../../reports/README.md) |

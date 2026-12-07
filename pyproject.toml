@@ -25,6 +25,7 @@ ignore = ["S101", "S311", "DJ001", "DJ012"]
 "tests/*" = ["S105", "S106", "E501"]
 "core/seed_data.py" = ["E501"]
 "scripts/*" = ["S310", "S603", "S607"]
+"scripts/build_financial_model.py" = ["E501"]  # таблица допущений: URL источников и формулы Excel в одну строку
 "ai/*" = ["S310", "E501"]
 "pm/*" = ["E501", "S310", "S603", "S607"]
 

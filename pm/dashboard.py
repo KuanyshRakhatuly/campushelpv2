@@ -162,7 +162,9 @@ with tabs[4]:
     if raid is not None:
         # score = вероятность × влияние; у Assumption/Issue там «—», поэтому приводим к числу явно,
         # иначе pandas сортирует строки и «9» оказывается выше «16».
-        risks = raid[raid.type == "Risk"].assign(score=lambda d: pd.to_numeric(d.score, errors="coerce")).sort_values("score", ascending=False)
+        risks = (
+            raid[raid.type == "Risk"].assign(score=lambda d: pd.to_numeric(d.score, errors="coerce")).sort_values("score", ascending=False)
+        )
         st.metric("Открытых рисков", int((risks.status != "Closed").sum()))
         st.subheader("Топ-5 рисков")
         st.dataframe(

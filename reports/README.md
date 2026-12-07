@@ -6,7 +6,8 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | Проверка | Инструмент | Результат | Файл |
 |---|---|---|---|
 | Линт и форматирование | ruff | 0 замечаний | — |
-| Unit/интеграционные тесты | pytest + pytest-django | **40 passed** | — |
+| Unit/интеграционные тесты | pytest + pytest-django | **48 passed** (40 на момент R1 + 7 для PM-скриптов + 1 на `seed_demo`) | — |
+| Статические тесты-стражи | `tests/test_security_guards.py` (AST) | **49 passed** | — |
 | Покрытие кода (без тестов и миграций) | pytest-cov | **89 %** (порог в CI — 80 %) | — |
 | E2E в браузере | Playwright (Chromium) + live_server | **2 passed** | скриншоты в `test-results/e2e/` (не в git) |
 | Уязвимые зависимости | pip-audit 2.x | 0 известных уязвимостей | [pip-audit.txt](pip-audit.txt) |
