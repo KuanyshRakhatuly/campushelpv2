@@ -1,0 +1,23 @@
+name: Инцидент
+description: "Сбой в работе стенда (для DORA — Change Failure Rate и время восстановления)"
+labels: ["incident"]
+body:
+  - type: input
+    id: started
+    attributes:
+      label: Когда началось (дата, время, часовой пояс)
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Влияние (кто и что не мог сделать)
+    validations:
+      required: true
+  - type: input
+    id: deploy
+    attributes:
+      label: Связанный деплой / коммит (если известен)
+  - type: markdown
+    attributes:
+      value: "Закройте issue, когда сервис восстановлен. Время восстановления считается от создания до закрытия. Postmortem — по шаблону docs/11-testing-uat/postmortem.md."

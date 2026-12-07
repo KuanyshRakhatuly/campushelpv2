@@ -1,0 +1,40 @@
+name: История пользователя
+description: Новая функция с ценностью для пользователя
+title: "CH-XX "
+labels: ["type: story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: История
+      placeholder: Как <роль>, я хочу <действие>, чтобы <ценность>
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки (проверяемые)
+      placeholder: "- Дано … Когда … Тогда …"
+    validations:
+      required: true
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: MoSCoW
+      options: [Must, Should, Could, Won't]
+    validations:
+      required: true
+  - type: dropdown
+    id: sp
+    attributes:
+      label: Оценка (story points)
+      options: ["1", "2", "3", "5", "8", "13"]
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Ценность и критерии приёмки понятны
+        - label: Зависимости известны и не блокируют
+        - label: Оценка ≤ 8 SP (иначе разбить)
+        - label: Нет ПДн в тексте задачи
