@@ -1,0 +1,39 @@
+{
+  "_note": "Тарифы на 07.12.2026. Официальные страницы недоступны из песочницы разработки, цифры взяты из поисковой выдачи по официальным URL. ПЕРЕД ЗАЩИТОЙ открыть каждую ссылку и сверить: поле verified -> true.",
+  "fx": {
+    "usd_kzt": 456.93,
+    "source": "НБ РК, итоги ноября 2026 (по поисковой выдаче); сверить на https://nationalbank.kz (раздел курсов валют)",
+    "verified": false
+  },
+  "api": [
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "Google Gemini API (paid tier)",
+      "usd_per_1m_input": 0.15,
+      "usd_per_1m_output": 1.25,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verified": false
+    },
+    {
+      "id": "llama-3.1-8b-instant",
+      "provider": "Groq (on-demand)",
+      "usd_per_1m_input": 0.05,
+      "usd_per_1m_output": 0.08,
+      "source": "https://groq.com/pricing — официальная строка не подтверждена; цифры по агрегаторам, есть сведения о переводе модели в Enterprise",
+      "verified": false
+    }
+  ],
+  "self_hosted": {
+    "id": "hetzner-gex45",
+    "hardware": "NVIDIA RTX PRO 4000 Blackwell SFF, 24 GB",
+    "usd_per_month": 249.0,
+    "usd_setup": 249.0,
+    "source": "https://www.hetzner.com/pressroom/hetzner-expands-its-gpu-portfolio-with-the-gex45/",
+    "verified": false
+  },
+  "ops": {
+    "admin_hours_per_month": 4,
+    "kzt_salary_month": 441597,
+    "source": "медиана ЗП программиста в РК, январь 2026: https://the-tech.kz/skolko-zarabatyvayut-programmisty-v-kazahstane-v-2026-godu/"
+  }
+}

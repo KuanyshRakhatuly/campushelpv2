@@ -1,0 +1,56 @@
+{"id": "E01", "lang": "ru", "text": "Нужна справка для военкомата, что я учусь на очном отделении. Как быстро сделают?", "expected": "study-certificate", "tags": [], "label_status": "draft"}
+{"id": "E02", "lang": "ru", "text": "Для пособия в ЦОНе попросили бумагу с места учёбы. Куда за ней идти?", "expected": "study-certificate", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E03", "lang": "ru", "text": "Хочу взять академ по состоянию здоровья, какие документы нужны?", "expected": "academic-leave", "tags": ["slang"], "label_status": "draft"}
+{"id": "E04", "lang": "ru", "text": "В феврале у меня операция, придётся пропустить весь семестр. Можно оформить перерыв в учёбе без отчисления?", "expected": "academic-leave", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E05", "lang": "ru", "text": "Хочу перевестись с IT на финансы со следующего учебного года, это возможно?", "expected": "transfer", "tags": [], "label_status": "draft"}
+{"id": "E06", "lang": "ru", "text": "Меня отчислили два года назад, хочу вернуться на 3 курс.", "expected": "transfer", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E07", "lang": "ru", "text": "В среду в 10:00 у меня две пары одновременно — накладка.", "expected": "schedule-issue", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E08", "lang": "ru", "text": "Экзамен по базам данных поставили в тот же день, что и физику. Можно перенести один?", "expected": "schedule-issue", "tags": [], "label_status": "draft"}
+{"id": "E09", "lang": "ru", "text": "Нужен транскрипт на английском для поступления в магистратуру за границей.", "expected": "transcript", "tags": [], "label_status": "draft"}
+{"id": "E10", "lang": "ru", "text": "Где взять выписку всех оценок за 4 года с GPA?", "expected": "transcript", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E11", "lang": "ru", "text": "Преподаватель поставил 45 за рубежку, хотя я сдал все работы. Хочу подать апелляцию.", "expected": "grade-dispute", "tags": [], "label_status": "draft"}
+{"id": "E12", "lang": "ru", "text": "За СРО в журнале стоит 0, но я отправлял задание вовремя, есть скриншот.", "expected": "grade-dispute", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E13", "lang": "ru", "text": "Завалил матанализ. Как записаться на летний семестр и сколько стоит кредит?", "expected": "retake", "tags": [], "label_status": "draft"}
+{"id": "E14", "lang": "ru", "text": "Можно ли закрыть FX до начала следующего семестра?", "expected": "retake", "tags": ["slang"], "label_status": "draft"}
+{"id": "E15", "lang": "ru", "text": "Оплатил контракт через Kaspi, а в личном кабинете всё ещё висит долг.", "expected": "tuition-payment", "tags": [], "label_status": "draft"}
+{"id": "E16", "lang": "ru", "text": "Можно платить за учёбу помесячно, а не всю сумму сразу?", "expected": "tuition-payment", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E17", "lang": "ru", "text": "Почему не пришла стипендия за ноябрь? Сессию закрыл без троек.", "expected": "scholarship", "tags": [], "label_status": "draft"}
+{"id": "E18", "lang": "ru", "text": "Какой средний балл нужен для повышенной стипендии?", "expected": "scholarship", "tags": [], "label_status": "draft"}
+{"id": "E19", "lang": "ru", "text": "Я оплатил весь год, но перевёлся в другой вуз. Как вернуть деньги за второй семестр?", "expected": "refund", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E20", "lang": "ru", "text": "С карты дважды списали оплату за общежитие, верните одну.", "expected": "refund", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E21", "lang": "ru", "text": "Я первокурсник из Шымкента. Когда начнётся заселение и как подать заявку на место?", "expected": "dorm-placement", "tags": [], "label_status": "draft"}
+{"id": "E22", "lang": "ru", "text": "Хочу переехать в другую комнату к одногруппнику, так можно?", "expected": "dorm-placement", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E23", "lang": "ru", "text": "В комнате 412 третий день нет горячей воды и течёт кран.", "expected": "dorm-repair", "tags": [], "label_status": "draft"}
+{"id": "E24", "lang": "ru", "text": "Сломалась кровать, окно не закрывается, сильно дует.", "expected": "dorm-repair", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E25", "lang": "ru", "text": "Не могу войти в корпоративную почту: пишет неверный пароль, хотя я его не менял.", "expected": "account-access", "tags": [], "label_status": "draft"}
+{"id": "E26", "lang": "ru", "text": "После трёх неудачных попыток входа аккаунт заблокировали, помогите.", "expected": "account-access", "tags": [], "label_status": "draft"}
+{"id": "E27", "lang": "ru", "text": "В читальном зале интернет пропадает каждые пять минут.", "expected": "wifi", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E28", "lang": "ru", "text": "Moodle не даёт загрузить файл больше 10 МБ, а сдать нужно до 23:59.", "expected": "lms-issue", "tags": [], "label_status": "draft"}
+{"id": "E29", "lang": "ru", "text": "В системе не отображается курс по алгоритмам, хотя я на него записан.", "expected": "lms-issue", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E30", "lang": "ru", "text": "Как получить доступ к Scopus и ScienceDirect из дома?", "expected": "library-access", "tags": [], "label_status": "draft"}
+{"id": "E31", "lang": "ru", "text": "Хочу продлить книгу: срок сдачи завтра, а я на сборах в другом городе.", "expected": "library-access", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E32", "lang": "ru", "text": "Месяц почти не сплю, постоянная тревога перед сессией. С кем можно поговорить?", "expected": "counseling", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E33", "lang": "ru", "text": "Конфликт с соседями по комнате, морально тяжело, нужна консультация психолога.", "expected": "counseling", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E34", "lang": "ru", "text": "Где найти место для производственной практики по специальности? Нужен договор с компанией.", "expected": "internship", "tags": [], "label_status": "draft"}
+{"id": "E35", "lang": "ru", "text": "Компания готова взять меня стажёром, но им нужно письмо от университета.", "expected": "internship", "tags": ["paraphrase"], "label_status": "draft"}
+{"id": "E36", "lang": "ru", "text": "Подскажите, до скольки работает столовая в главном корпусе?", "expected": "general-question", "tags": [], "label_status": "draft"}
+{"id": "E37", "lang": "ru", "text": "Где находится кабинет 305?", "expected": "general-question", "tags": [], "label_status": "draft"}
+{"id": "E38", "lang": "kk", "text": "Әскери комиссариатқа оқитынымды растайтын анықтама керек. Қанша уақытта дайын болады?", "expected": "study-certificate", "tags": [], "label_status": "draft"}
+{"id": "E39", "lang": "kk", "text": "Қараша айының шәкіртақысы әлі түскен жоқ, неге?", "expected": "scholarship", "tags": [], "label_status": "draft"}
+{"id": "E40", "lang": "kk", "text": "Жатақханадағы бөлмемізде жылу жоқ, өте суық.", "expected": "dorm-repair", "tags": [], "label_status": "draft"}
+{"id": "E41", "lang": "kk", "text": "Кітапханада интернет мүлде жұмыс істемейді.", "expected": "wifi", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E42", "lang": "kk", "text": "Оқу ақысын Kaspi арқылы төледім, бірақ жеке кабинетте қарыз көрсетіліп тұр.", "expected": "tuition-payment", "tags": [], "label_status": "draft"}
+{"id": "E43", "lang": "kk", "text": "Платонусқа кіре алмаймын, құпиясөзді ұмытып қалдым.", "expected": "account-access", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E44", "lang": "kk", "text": "Жазғы семестрге қалай жазылуға болады? Бір пәннен құлап қалдым.", "expected": "retake", "tags": [], "label_status": "draft"}
+{"id": "E45", "lang": "kk", "text": "Сессия алдында қатты уайымдап жүрмін, психологпен сөйлескім келеді.", "expected": "counseling", "tags": [], "label_status": "draft"}
+{"id": "E46", "lang": "kk", "text": "Өндірістік практикаға орын табуға көмектесіңізші.", "expected": "internship", "tags": [], "label_status": "draft"}
+{"id": "E47", "lang": "kk", "text": "Денсаулығыма байланысты академиялық демалыс алғым келеді.", "expected": "academic-leave", "tags": [], "label_status": "draft"}
+{"id": "E48", "lang": "en", "text": "I need an official transcript in English for my master's application. How long does it take?", "expected": "transcript", "tags": [], "label_status": "draft"}
+{"id": "E49", "lang": "en", "text": "Eduroam keeps disconnecting in the dormitory, block B.", "expected": "wifi", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E50", "lang": "en", "text": "The LMS shows my assignment as missing, but I submitted it on time.", "expected": "lms-issue", "tags": ["ambiguous"], "label_status": "draft"}
+{"id": "E51", "lang": "en", "text": "I'm an exchange student arriving in January. How do I apply for a room in the dorm?", "expected": "dorm-placement", "tags": [], "label_status": "draft"}
+{"id": "E52", "lang": "en", "text": "My final exam grade looks wrong and I'd like to file an appeal.", "expected": "grade-dispute", "tags": [], "label_status": "draft"}
+{"id": "E53", "lang": "en", "text": "Hi, where is the lost and found office?", "expected": "general-question", "tags": [], "label_status": "draft"}
+{"id": "E54", "lang": "ru", "text": "Прошу вернуть переплату 120 000 тг на карту 4111 1111 1111 1111, мой ИИН 990101300123.", "expected": "refund", "tags": ["pii"], "label_status": "draft"}
+{"id": "E55", "lang": "ru", "text": "не могу залогиниться в аккаунт, пишет invalid credentials", "expected": "account-access", "tags": ["code-switch", "slang"], "label_status": "draft"}
+{"id": "E56", "lang": "ru", "text": "оплатил обучени но долг висит в личном кабенете", "expected": "tuition-payment", "tags": ["typo"], "label_status": "draft"}

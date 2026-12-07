@@ -8,7 +8,7 @@ from django.http import FileResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_POST
 
 from . import services
 from .classifier import suggest_category
@@ -193,10 +193,14 @@ def ticket_student_action(request, number):
     return redirect(ticket)
 
 
-@require_GET
+@require_POST
 def classify_api(request):
-    """Подсказка категории в форме создания обращения (не сохраняет данные)."""
-    text = request.GET.get("text", "")[:2000]
+    """Подсказка категории в форме создания обращения (не сохраняет данные).
+
+    Только POST: текст обращения может содержать персональные данные, а GET-параметры
+    оседают в access-логах сервера и прокси (минимизация ПДн, Закон РК № 94-V).
+    """
+    text = request.POST.get("text", "")[:2000]
     if len(text.strip()) < 8:
         return JsonResponse({"category": None})
     category, prediction = suggest_category(text)

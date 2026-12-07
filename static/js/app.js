@@ -61,10 +61,17 @@
         }).catch(function () { kbBox.hidden = true; });
     }, 350);
 
+    var lastClassified = "";
     var lookupCategory = debounce(function () {
-      var text = subject.value + "\n" + description.value;
+      var text = (subject.value + "\n" + description.value).slice(0, 1500);
       if (text.trim().length < 12 || category.value) { aiBox.hidden = true; return; }
-      fetch(form.dataset.classifyUrl + "?text=" + encodeURIComponent(text.slice(0, 1500)), { headers: { "X-Requested-With": "fetch" } })
+      if (text === lastClassified) return;  // не платим за повторный вызов модели с тем же текстом
+      lastClassified = text;
+      var body = new FormData();
+      body.append("text", text);
+      body.append("csrfmiddlewaretoken", form.querySelector("[name=csrfmiddlewaretoken]").value);
+      // POST, а не GET: текст обращения не должен попадать в URL и access-логи
+      fetch(form.dataset.classifyUrl, { method: "POST", body: body, headers: { "X-Requested-With": "fetch" } })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (!data.category) { aiBox.hidden = true; suggested = null; return; }
@@ -72,7 +79,7 @@
           aiLabel.textContent = data.label + " · SLA " + data.sla_hours + " " + (form.dataset.hoursLabel || "h");
           aiBox.hidden = false;
         }).catch(function () { aiBox.hidden = true; });
-    }, 600);
+    }, 1200);
 
     subject.addEventListener("input", lookupKb);
     subject.addEventListener("input", lookupCategory);

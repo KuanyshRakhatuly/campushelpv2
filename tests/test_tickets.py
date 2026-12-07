@@ -124,5 +124,7 @@ def test_stats_only_for_staff(login, student, dean):
 
 
 def test_classify_api(login, student):
-    resp = login(student).get(reverse("helpdesk:classify_api"), {"text": "Не могу войти, забыл пароль от портала"})
+    client = login(student)
+    assert client.get(reverse("helpdesk:classify_api"), {"text": "забыл пароль"}).status_code == 405  # текст не в URL
+    resp = client.post(reverse("helpdesk:classify_api"), {"text": "Не могу войти, забыл пароль от портала"})
     assert resp.json()["category"] == Category.objects.get(code="account-access").pk

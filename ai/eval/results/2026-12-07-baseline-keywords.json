@@ -1,0 +1,1078 @@
+{
+  "summary": {
+    "run_at": "2026-12-07T21:55:54",
+    "provider": "baseline",
+    "model": "keywords",
+    "dataset": "dataset.jsonl",
+    "n": 56,
+    "label_status": {
+      "draft": 56
+    },
+    "accuracy": 0.732,
+    "macro_f1": 0.72,
+    "department_accuracy": 0.804,
+    "coverage": 0.893,
+    "accuracy_when_predicted": 0.78,
+    "threshold": 0.6,
+    "auto_route_rate": 0.786,
+    "auto_route_accuracy": 0.886,
+    "latency_ms_p50": 0.0,
+    "latency_ms_p95": 0,
+    "llm_fallbacks": 0,
+    "by_lang": {
+      "en": {
+        "n": 6,
+        "accuracy": 0.833
+      },
+      "kk": {
+        "n": 10,
+        "accuracy": 0.7
+      },
+      "ru": {
+        "n": 40,
+        "accuracy": 0.725
+      }
+    },
+    "by_tag": {
+      "ambiguous": {
+        "n": 7,
+        "accuracy": 0.429
+      },
+      "code-switch": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "paraphrase": {
+        "n": 14,
+        "accuracy": 0.571
+      },
+      "pii": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "plain": {
+        "n": 30,
+        "accuracy": 0.833
+      },
+      "slang": {
+        "n": 3,
+        "accuracy": 1.0
+      },
+      "typo": {
+        "n": 1,
+        "accuracy": 1.0
+      }
+    },
+    "per_class": {
+      "general-question": {
+        "precision": 0.429,
+        "recall": 1.0,
+        "f1": 0.6,
+        "support": 3
+      },
+      "study-certificate": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "academic-leave": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "transfer": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.667,
+        "support": 2
+      },
+      "schedule-issue": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.571,
+        "support": 2
+      },
+      "transcript": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "grade-dispute": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "retake": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "tuition-payment": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.667,
+        "support": 4
+      },
+      "scholarship": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "refund": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "dorm-placement": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.667,
+        "support": 3
+      },
+      "dorm-repair": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "account-access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "wifi": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "lms-issue": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "library-access": {
+        "precision": 0.667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "counseling": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "internship": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "f1": 0.5,
+        "support": 3
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "E01",
+      "lang": "ru",
+      "text": "Нужна справка для военкомата, что я учусь на очном отделении. Как быстро сделают?",
+      "expected": "study-certificate",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "study-certificate",
+      "effective": "study-certificate",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E02",
+      "lang": "ru",
+      "text": "Для пособия в ЦОНе попросили бумагу с места учёбы. Куда за ней идти?",
+      "expected": "study-certificate",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E03",
+      "lang": "ru",
+      "text": "Хочу взять академ по состоянию здоровья, какие документы нужны?",
+      "expected": "academic-leave",
+      "tags": [
+        "slang"
+      ],
+      "label_status": "draft",
+      "predicted": "academic-leave",
+      "effective": "academic-leave",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E04",
+      "lang": "ru",
+      "text": "В феврале у меня операция, придётся пропустить весь семестр. Можно оформить перерыв в учёбе без отчисления?",
+      "expected": "academic-leave",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "transfer",
+      "effective": "transfer",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": true
+    },
+    {
+      "id": "E05",
+      "lang": "ru",
+      "text": "Хочу перевестись с IT на финансы со следующего учебного года, это возможно?",
+      "expected": "transfer",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "transfer",
+      "effective": "transfer",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E06",
+      "lang": "ru",
+      "text": "Меня отчислили два года назад, хочу вернуться на 3 курс.",
+      "expected": "transfer",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "transfer",
+      "effective": "transfer",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E07",
+      "lang": "ru",
+      "text": "В среду в 10:00 у меня две пары одновременно — накладка.",
+      "expected": "schedule-issue",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "schedule-issue",
+      "effective": "schedule-issue",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E08",
+      "lang": "ru",
+      "text": "Экзамен по базам данных поставили в тот же день, что и физику. Можно перенести один?",
+      "expected": "schedule-issue",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "schedule-issue",
+      "effective": "schedule-issue",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E09",
+      "lang": "ru",
+      "text": "Нужен транскрипт на английском для поступления в магистратуру за границей.",
+      "expected": "transcript",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "transcript",
+      "effective": "transcript",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E10",
+      "lang": "ru",
+      "text": "Где взять выписку всех оценок за 4 года с GPA?",
+      "expected": "transcript",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "transcript",
+      "effective": "transcript",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E11",
+      "lang": "ru",
+      "text": "Преподаватель поставил 45 за рубежку, хотя я сдал все работы. Хочу подать апелляцию.",
+      "expected": "grade-dispute",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "schedule-issue",
+      "effective": "schedule-issue",
+      "confidence": 0.5,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E12",
+      "lang": "ru",
+      "text": "За СРО в журнале стоит 0, но я отправлял задание вовремя, есть скриншот.",
+      "expected": "grade-dispute",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "grade-dispute",
+      "effective": "grade-dispute",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E13",
+      "lang": "ru",
+      "text": "Завалил матанализ. Как записаться на летний семестр и сколько стоит кредит?",
+      "expected": "retake",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "retake",
+      "effective": "retake",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E14",
+      "lang": "ru",
+      "text": "Можно ли закрыть FX до начала следующего семестра?",
+      "expected": "retake",
+      "tags": [
+        "slang"
+      ],
+      "label_status": "draft",
+      "predicted": "retake",
+      "effective": "retake",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E15",
+      "lang": "ru",
+      "text": "Оплатил контракт через Kaspi, а в личном кабинете всё ещё висит долг.",
+      "expected": "tuition-payment",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "tuition-payment",
+      "effective": "tuition-payment",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E16",
+      "lang": "ru",
+      "text": "Можно платить за учёбу помесячно, а не всю сумму сразу?",
+      "expected": "tuition-payment",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E17",
+      "lang": "ru",
+      "text": "Почему не пришла стипендия за ноябрь? Сессию закрыл без троек.",
+      "expected": "scholarship",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "scholarship",
+      "effective": "scholarship",
+      "confidence": 0.75,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E18",
+      "lang": "ru",
+      "text": "Какой средний балл нужен для повышенной стипендии?",
+      "expected": "scholarship",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "scholarship",
+      "effective": "scholarship",
+      "confidence": 0.67,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E19",
+      "lang": "ru",
+      "text": "Я оплатил весь год, но перевёлся в другой вуз. Как вернуть деньги за второй семестр?",
+      "expected": "refund",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "transfer",
+      "effective": "transfer",
+      "confidence": 0.4,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E20",
+      "lang": "ru",
+      "text": "С карты дважды списали оплату за общежитие, верните одну.",
+      "expected": "refund",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "tuition-payment",
+      "effective": "tuition-payment",
+      "confidence": 0.5,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": true
+    },
+    {
+      "id": "E21",
+      "lang": "ru",
+      "text": "Я первокурсник из Шымкента. Когда начнётся заселение и как подать заявку на место?",
+      "expected": "dorm-placement",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E22",
+      "lang": "ru",
+      "text": "Хочу переехать в другую комнату к одногруппнику, так можно?",
+      "expected": "dorm-placement",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E23",
+      "lang": "ru",
+      "text": "В комнате 412 третий день нет горячей воды и течёт кран.",
+      "expected": "dorm-repair",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": true
+    },
+    {
+      "id": "E24",
+      "lang": "ru",
+      "text": "Сломалась кровать, окно не закрывается, сильно дует.",
+      "expected": "dorm-repair",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "dorm-repair",
+      "effective": "dorm-repair",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E25",
+      "lang": "ru",
+      "text": "Не могу войти в корпоративную почту: пишет неверный пароль, хотя я его не менял.",
+      "expected": "account-access",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "account-access",
+      "effective": "account-access",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E26",
+      "lang": "ru",
+      "text": "После трёх неудачных попыток входа аккаунт заблокировали, помогите.",
+      "expected": "account-access",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "account-access",
+      "effective": "account-access",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E27",
+      "lang": "ru",
+      "text": "В читальном зале интернет пропадает каждые пять минут.",
+      "expected": "wifi",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "wifi",
+      "effective": "wifi",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E28",
+      "lang": "ru",
+      "text": "Moodle не даёт загрузить файл больше 10 МБ, а сдать нужно до 23:59.",
+      "expected": "lms-issue",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "lms-issue",
+      "effective": "lms-issue",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E29",
+      "lang": "ru",
+      "text": "В системе не отображается курс по алгоритмам, хотя я на него записан.",
+      "expected": "lms-issue",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E30",
+      "lang": "ru",
+      "text": "Как получить доступ к Scopus и ScienceDirect из дома?",
+      "expected": "library-access",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "library-access",
+      "effective": "library-access",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E31",
+      "lang": "ru",
+      "text": "Хочу продлить книгу: срок сдачи завтра, а я на сборах в другом городе.",
+      "expected": "library-access",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "library-access",
+      "effective": "library-access",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E32",
+      "lang": "ru",
+      "text": "Месяц почти не сплю, постоянная тревога перед сессией. С кем можно поговорить?",
+      "expected": "counseling",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": "schedule-issue",
+      "effective": "schedule-issue",
+      "confidence": 0.5,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E33",
+      "lang": "ru",
+      "text": "Конфликт с соседями по комнате, морально тяжело, нужна консультация психолога.",
+      "expected": "counseling",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "counseling",
+      "effective": "counseling",
+      "confidence": 0.67,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E34",
+      "lang": "ru",
+      "text": "Где найти место для производственной практики по специальности? Нужен договор с компанией.",
+      "expected": "internship",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "tuition-payment",
+      "effective": "tuition-payment",
+      "confidence": 0.5,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E35",
+      "lang": "ru",
+      "text": "Компания готова взять меня стажёром, но им нужно письмо от университета.",
+      "expected": "internship",
+      "tags": [
+        "paraphrase"
+      ],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E36",
+      "lang": "ru",
+      "text": "Подскажите, до скольки работает столовая в главном корпусе?",
+      "expected": "general-question",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "general-question",
+      "effective": "general-question",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E37",
+      "lang": "ru",
+      "text": "Где находится кабинет 305?",
+      "expected": "general-question",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E38",
+      "lang": "kk",
+      "text": "Әскери комиссариатқа оқитынымды растайтын анықтама керек. Қанша уақытта дайын болады?",
+      "expected": "study-certificate",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "study-certificate",
+      "effective": "study-certificate",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E39",
+      "lang": "kk",
+      "text": "Қараша айының шәкіртақысы әлі түскен жоқ, неге?",
+      "expected": "scholarship",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "scholarship",
+      "effective": "scholarship",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E40",
+      "lang": "kk",
+      "text": "Жатақханадағы бөлмемізде жылу жоқ, өте суық.",
+      "expected": "dorm-repair",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": true
+    },
+    {
+      "id": "E41",
+      "lang": "kk",
+      "text": "Кітапханада интернет мүлде жұмыс істемейді.",
+      "expected": "wifi",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "library-access",
+      "effective": "library-access",
+      "confidence": 0.5,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E42",
+      "lang": "kk",
+      "text": "Оқу ақысын Kaspi арқылы төледім, бірақ жеке кабинетте қарыз көрсетіліп тұр.",
+      "expected": "tuition-payment",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "tuition-payment",
+      "effective": "tuition-payment",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E43",
+      "lang": "kk",
+      "text": "Платонусқа кіре алмаймын, құпиясөзді ұмытып қалдым.",
+      "expected": "account-access",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "account-access",
+      "effective": "account-access",
+      "confidence": 0.75,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E44",
+      "lang": "kk",
+      "text": "Жазғы семестрге қалай жазылуға болады? Бір пәннен құлап қалдым.",
+      "expected": "retake",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "retake",
+      "effective": "retake",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E45",
+      "lang": "kk",
+      "text": "Сессия алдында қатты уайымдап жүрмін, психологпен сөйлескім келеді.",
+      "expected": "counseling",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "schedule-issue",
+      "effective": "schedule-issue",
+      "confidence": 0.67,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E46",
+      "lang": "kk",
+      "text": "Өндірістік практикаға орын табуға көмектесіңізші.",
+      "expected": "internship",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "internship",
+      "effective": "internship",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E47",
+      "lang": "kk",
+      "text": "Денсаулығыма байланысты академиялық демалыс алғым келеді.",
+      "expected": "academic-leave",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "academic-leave",
+      "effective": "academic-leave",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E48",
+      "lang": "en",
+      "text": "I need an official transcript in English for my master's application. How long does it take?",
+      "expected": "transcript",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "transcript",
+      "effective": "transcript",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E49",
+      "lang": "en",
+      "text": "Eduroam keeps disconnecting in the dormitory, block B.",
+      "expected": "wifi",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 0.67,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": false,
+      "dept_correct": false
+    },
+    {
+      "id": "E50",
+      "lang": "en",
+      "text": "The LMS shows my assignment as missing, but I submitted it on time.",
+      "expected": "lms-issue",
+      "tags": [
+        "ambiguous"
+      ],
+      "label_status": "draft",
+      "predicted": "lms-issue",
+      "effective": "lms-issue",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E51",
+      "lang": "en",
+      "text": "I'm an exchange student arriving in January. How do I apply for a room in the dorm?",
+      "expected": "dorm-placement",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "dorm-placement",
+      "effective": "dorm-placement",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E52",
+      "lang": "en",
+      "text": "My final exam grade looks wrong and I'd like to file an appeal.",
+      "expected": "grade-dispute",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": "grade-dispute",
+      "effective": "grade-dispute",
+      "confidence": 0.67,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E53",
+      "lang": "en",
+      "text": "Hi, where is the lost and found office?",
+      "expected": "general-question",
+      "tags": [],
+      "label_status": "draft",
+      "predicted": null,
+      "effective": "general-question",
+      "confidence": 0.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E54",
+      "lang": "ru",
+      "text": "Прошу вернуть переплату 120 000 тг на карту 4111 1111 1111 1111, мой ИИН 990101300123.",
+      "expected": "refund",
+      "tags": [
+        "pii"
+      ],
+      "label_status": "draft",
+      "predicted": "refund",
+      "effective": "refund",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E55",
+      "lang": "ru",
+      "text": "не могу залогиниться в аккаунт, пишет invalid credentials",
+      "expected": "account-access",
+      "tags": [
+        "code-switch",
+        "slang"
+      ],
+      "label_status": "draft",
+      "predicted": "account-access",
+      "effective": "account-access",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    },
+    {
+      "id": "E56",
+      "lang": "ru",
+      "text": "оплатил обучени но долг висит в личном кабенете",
+      "expected": "tuition-payment",
+      "tags": [
+        "typo"
+      ],
+      "label_status": "draft",
+      "predicted": "tuition-payment",
+      "effective": "tuition-payment",
+      "confidence": 1.0,
+      "source": "baseline",
+      "latency_ms": 0,
+      "correct": true,
+      "dept_correct": true
+    }
+  ]
+}
