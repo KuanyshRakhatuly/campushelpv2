@@ -11,8 +11,9 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | Покрытие кода (без тестов и миграций) | pytest-cov | **89 %** (порог в CI — 80 %) | — |
 | E2E в браузере | Playwright (Chromium) + live_server | **2 passed** | скриншоты в `test-results/e2e/` (не в git) |
 | Уязвимые зависимости | pip-audit 2.x | 0 известных уязвимостей | [pip-audit.txt](pip-audit.txt) |
-| Секреты в истории git | gitleaks | **локально не запускался**, проверка в CI (job `security`) | — |
-| Уязвимости, секреты, мисконфиги | Trivy 0.76.2 (fs + image) | **локально не запускался**, проверка в CI (jobs `security`, `docker`) | артефакты `trivy-*-report` |
+| Секреты в истории git | gitleaks | первый прогон в CI упал **из-за ошибки диапазона**, а не из-за найденного секрета (см. дефект 9); полная проверка истории — ручной запуск CI (`workflow_dispatch`) | артефакт `gitleaks-results.sarif` |
+| Уязвимости, секреты, мисконфиги | Trivy 0.76.2 (fs + image) | ✅ в CI 08.12.2026: job `security` (fs) и `docker` (image) зелёные | артефакты `trivy-*-report` |
+| CI на GitHub, первый пуш 08.12.2026 | GitHub Actions | 3 из 4 job зелёные (тесты, e2e, Docker + смоук + SBOM); `security` — красный (дефект 9) | вкладка Actions |
 | Нагрузка | `scripts/quick_load.py` | p95 = 526 мс при 200 параллельных | [load-test.md](load-test.md) |
 | Настройки безопасности | `manage.py check --deploy` | 0 ошибок, 2 принятых предупреждения (W005, W021) | ниже |
 
@@ -42,6 +43,7 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | 6 | `seed_demo` можно было запустить на проде: он создаёт суперпользователя `admin` с публично известным демо-паролем | ревью при написании runbook (ЛЗ 11) | отказ без `DEMO_MODE=1`, тест `test_seed_demo_refuses_without_demo_mode` |
 | 7 | Сборка переводов недетерминирована: `set` в `i18n_build.py` менял порядок строк в `.po` от запуска к запуску | новый CI-гейт `git diff --exit-code -- locale` | кортеж вместо `set` |
 | 8 | Команды `python pm/<скрипт>.py` из документации падали с `ModuleNotFoundError: pm` | ручной прогон команд из docs | запуск `python -m pm.<скрипт>`; в CI уже было так |
+| 9 | CI на первом пуше в пустой репозиторий: gitleaks-action сканирует диапазон `<первый коммит>^..HEAD`, а у корневого коммита нет родителя → `unknown revision`, сканировано 0 байт, job красный | первый реальный прогон CI на GitHub | одноразовая ситуация: следующий пуш сканирует обычный диапазон; всю историю проверяет ручной запуск CI (Actions → CI → Run workflow) |
 
 ## Принятые предупреждения `check --deploy`
 
