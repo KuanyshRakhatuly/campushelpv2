@@ -83,7 +83,7 @@ small, .muted { color: var(--muted); }
 .stat.danger .value { color: var(--danger); }
 .stat.ok .value { color: var(--ok); }
 
-.btn { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid transparent; background: var(--primary); color: #fff; padding: .55rem 1rem; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; font-size: .92rem; }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; border: 1px solid transparent; background: var(--primary); color: #fff; padding: .55rem 1rem; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .btn:hover { background: var(--primary-hover); text-decoration: none; }
 .btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn.secondary:hover { background: var(--surface-2); }
@@ -198,7 +198,12 @@ table.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .sidebar { position: fixed; left: 0; top: 0; z-index: 50; width: 270px; transform: translateX(-100%); transition: transform .2s; }
   .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35); }
   .menu-toggle { display: inline-grid; }
-  .topbar { padding: .6rem .8rem; }
+  .topbar { padding: .6rem .8rem; flex-wrap: wrap; row-gap: .5rem; }
+  /* поиск — отдельной строкой на всю ширину, иначе его сжимают кнопки языка и выхода */
+  .topbar form.search { order: 10; flex-basis: 100%; max-width: none; }
+  /* метки статуса — под заголовком обращения, а не сбоку: иначе заголовок сжимается до слова в строке */
+  .row { flex-wrap: wrap; justify-content: flex-start; }
+  .row .grow { flex-basis: 100%; }
   .user-chip .name { display: none; }
   .content { padding: 1rem; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }

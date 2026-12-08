@@ -1,0 +1,17 @@
+{
+  // Демо-стенд CampusHelp в GitHub Codespaces: Code → Codespaces → Create codespace on main.
+  // Через 2–3 минуты сайт откроется во вкладке браузера (порт 8000). Только выдуманные данные!
+  "name": "CampusHelp (demo)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "containerEnv": {
+    "DEMO_MODE": "1",
+    "DJANGO_ALLOWED_HOSTS": ".app.github.dev,localhost,127.0.0.1",
+    "DJANGO_CSRF_TRUSTED_ORIGINS": "https://*.app.github.dev"
+  },
+  "postCreateCommand": "pip install --user -r requirements.txt && python manage.py migrate && python manage.py seed_demo",
+  "postAttachCommand": "python manage.py runserver 0.0.0.0:8000",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "CampusHelp", "onAutoForward": "openBrowser" }
+  }
+}
