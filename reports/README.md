@@ -11,9 +11,9 @@ CI в GitHub Actions (`.github/workflows/ci.yml`) повторяет эти пр
 | Покрытие кода (без тестов и миграций) | pytest-cov | **89 %** (порог в CI — 80 %) | — |
 | E2E в браузере | Playwright (Chromium) + live_server | **2 passed** | скриншоты в `test-results/e2e/` (не в git) |
 | Уязвимые зависимости | pip-audit 2.x | 0 известных уязвимостей | [pip-audit.txt](pip-audit.txt) |
-| Секреты в истории git | gitleaks | первый прогон в CI упал **из-за ошибки диапазона**, а не из-за найденного секрета (см. дефект 9); полная проверка истории — ручной запуск CI (`workflow_dispatch`) | артефакт `gitleaks-results.sarif` |
+| Секреты в истории git | gitleaks 8.24.3 | ✅ 08.12.2026, ручной запуск CI: **вся история, 16 коммитов, 870 КБ — утечек нет**. Первый прогон на пуше падал из-за ошибки диапазона (дефект 9), а не из-за найденного секрета | артефакт `gitleaks-results.sarif` |
 | Уязвимости, секреты, мисконфиги | Trivy 0.76.2 (fs + image) | ✅ в CI 08.12.2026: job `security` (fs) и `docker` (image) зелёные | артефакты `trivy-*-report` |
-| CI на GitHub, первый пуш 08.12.2026 | GitHub Actions | 3 из 4 job зелёные (тесты, e2e, Docker + смоук + SBOM); `security` — красный (дефект 9) | вкладка Actions |
+| CI/CD на GitHub, 08.12.2026 | GitHub Actions | первый пуш: 3 из 4 job (дефект 9); со второго пуша **все 4 job CI зелёные**, CD опубликовал образ в GHCR | вкладка Actions |
 | Нагрузка | `scripts/quick_load.py` | p95 = 526 мс при 200 параллельных | [load-test.md](load-test.md) |
 | Настройки безопасности | `manage.py check --deploy` | 0 ошибок, 2 принятых предупреждения (W005, W021) | ниже |
 
