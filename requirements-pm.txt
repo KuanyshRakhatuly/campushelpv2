@@ -3,5 +3,5 @@ numpy>=2.1
 matplotlib>=3.9
 pandas>=2.2
 streamlit>=1.40
-tiktoken>=0.8
+tiktoken>=0.14.0
 jupyter>=1.1
