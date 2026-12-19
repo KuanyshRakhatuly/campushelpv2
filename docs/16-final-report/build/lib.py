@@ -10,7 +10,9 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 FONT = "Times New Roman"
-GREEN = RGBColor(0x2F, 0x5D, 0x4A)
+BLACK = RGBColor(0, 0, 0)
+W = 16.5  # мәтін ені, см (сол 3, оң 1,5)
+BODY = 14
 
 
 def _fonts(el, name=FONT):
@@ -60,26 +62,33 @@ class Report:
         d = self.doc
         s = d.sections[0]
         s.page_width, s.page_height = Cm(21), Cm(29.7)
-        for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
-            setattr(s, m, Cm(2))
+        s.left_margin, s.right_margin, s.top_margin, s.bottom_margin = Cm(3), Cm(1.5), Cm(2), Cm(2)
         st = d.styles["Normal"]
         st.font.name = FONT
-        st.font.size = Pt(12)
+        st.font.size = Pt(BODY)
+        st.font.color.rgb = BLACK
         _fonts(st.element)
         pf = st.paragraph_format
-        pf.space_after = Pt(6)
-        pf.line_spacing = 1.2
-        for name, size, before, after in (("Heading 1", 16, 0, 10), ("Heading 2", 13, 12, 6)):
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(0)
+        pf.line_spacing = 1.0
+        for name, before, after in (("Heading 1", 0, 12), ("Heading 2", 12, 6), ("Heading 3", 6, 6)):
             h = d.styles[name]
             h.font.name = FONT
-            h.font.size = Pt(size)
+            h.font.size = Pt(BODY)
             h.font.bold = True
             h.font.italic = False
-            h.font.color.rgb = GREEN
+            h.font.color.rgb = BLACK
             _fonts(h.element)
             h.paragraph_format.space_before = Pt(before)
             h.paragraph_format.space_after = Pt(after)
             h.paragraph_format.keep_with_next = True
+            h.paragraph_format.line_spacing = 1.0
+            if name == "Heading 1":
+                h.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                h.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                h.paragraph_format.first_line_indent = Cm(1.25)
         # Word ашылғанда өрістерді жаңарту (беттер нөмірі)
         settings = d.settings.element
         uf = OxmlElement("w:updateFields")
@@ -112,7 +121,7 @@ class Report:
                 r = p.add_run(part[1:-1])
                 r.font.name = "Consolas"
                 _fonts(r._element, "Consolas")
-                r.font.size = Pt((size or 12) - 1)
+                r.font.size = Pt((size or BODY) - 2)
             else:
                 r = p.add_run(part)
             if size and not part.startswith("`"):
@@ -123,7 +132,7 @@ class Report:
                 r.italic = True
         return p
 
-    def p(self, text, align="justify", size=None, bold=False, italic=False, after=6, indent=True):
+    def p(self, text, align="justify", size=None, bold=False, italic=False, after=0, indent=True):
         par = self.doc.add_paragraph()
         par.alignment = {"justify": WD_ALIGN_PARAGRAPH.JUSTIFY, "center": WD_ALIGN_PARAGRAPH.CENTER, "right": WD_ALIGN_PARAGRAPH.RIGHT, "left": WD_ALIGN_PARAGRAPH.LEFT}[align]
         par.paragraph_format.space_after = Pt(after)
@@ -138,36 +147,41 @@ class Report:
         for i, it in enumerate(items, 1):
             par = self.doc.add_paragraph()
             par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            par.paragraph_format.left_indent = Cm(1.0)
-            par.paragraph_format.first_line_indent = Cm(-0.5)
-            par.paragraph_format.space_after = Pt(3)
+            par.paragraph_format.first_line_indent = Cm(1.25)
             self._runs(par, (f"{i}) " if numbered else "– ") + it)
 
-    def h1(self, text, new_page=True):
+    def h1(self, text, new_page=True, toc=True):
         if new_page:
             self.page_break()
-        self.headings.append((1, text))
+        text = text.upper()
+        if toc:
+            self.headings.append((1, text))
         return self.doc.add_heading(text, level=1)
 
     def h2(self, text):
         self.headings.append((2, text))
         return self.doc.add_heading(text, level=2)
 
+    def h3(self, text):
+        self.headings.append((3, text))
+        return self.doc.add_heading(text, level=3)
+
     def page_break(self):
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     # ---------- кесте ----------
-    def table(self, caption, header, rows, widths=None, size=10.5, note=None):
+    def table(self, caption, header, rows, widths=None, size=12, note=None):
         self.tables += 1
         cap = self.doc.add_paragraph()
         cap.paragraph_format.keep_with_next = True
         cap.paragraph_format.space_before = Pt(6)
-        cap.paragraph_format.space_after = Pt(3)
-        self._runs(cap, f"{self.tables}-кесте – {caption}", size=11, italic=True)
+        cap.paragraph_format.space_after = Pt(0)
+        cap.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        self._runs(cap, f"{self.tables}-кесте – {caption}")
         t = self.doc.add_table(rows=1, cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         t.autofit = False
-        total = 17.0
+        total = W
         widths = widths or [total / len(header)] * len(header)
         k = total / sum(widths)
         widths = [w * k for w in widths]
@@ -191,11 +205,10 @@ class Report:
         for i, h in enumerate(header):
             c = t.rows[0].cells[i]
             c.width = Cm(widths[i])
-            _shade(c, "dce8e1")
-            _borders(c)
+            _borders(c, color="000000")
             par = c.paragraphs[0]
-            par.paragraph_format.space_after = Pt(1)
-            par.paragraph_format.line_spacing = 1.05
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.first_line_indent = Cm(0)
             self._runs(par, f"**{h}**", size=size)
         tr = t.rows[0]._tr
         trpr = tr.get_or_add_trPr()
@@ -207,30 +220,23 @@ class Report:
             for i, val in enumerate(row):
                 c = cells[i]
                 c.width = Cm(widths[i])
-                _borders(c)
+                _borders(c, color="000000")
                 lines = str(val).split("\n")
                 for j, line in enumerate(lines):
                     par = c.paragraphs[0] if j == 0 else c.add_paragraph()
-                    par.paragraph_format.space_after = Pt(1)
-                    par.paragraph_format.line_spacing = 1.05
+                    par.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                    par.paragraph_format.first_line_indent = Cm(0)
                     self._runs(par, line, size=size)
         after = self.doc.add_paragraph()
-        after.paragraph_format.space_after = Pt(4)
+        after.paragraph_format.space_after = Pt(6)
         if note:
-            self._runs(after, note, size=10, italic=True)
+            after.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            self._runs(after, "Ескерту – " + note, size=12)
         return t
 
     def callout(self, title, text):
-        t = self.doc.add_table(rows=1, cols=1)
-        c = t.rows[0].cells[0]
-        c.width = Cm(17)
-        _shade(c, "eef4f0")
-        _borders(c, left="2f5d4a")
-        par = c.paragraphs[0]
-        par.paragraph_format.space_after = Pt(2)
-        par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        self._runs(par, f"**{title}** {text}", size=11)
-        self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
+        """Курстық жұмыста рамка мен түс жоқ: қалың жетекші сөзі бар қарапайым абзац."""
+        return self.p(f"**{title}** {text}")
 
     def todo(self, text):
         """Студент өзі толтыратын блок (сары)."""
@@ -245,17 +251,20 @@ class Report:
         self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
     # ---------- сурет ----------
-    def figure(self, path, caption, width=16):
+    def figure(self, path, caption, width=15):
         self.figures += 1
         par = self.doc.add_paragraph()
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
         par.paragraph_format.keep_with_next = True
-        par.paragraph_format.space_after = Pt(2)
-        par.add_run().add_picture(str(path), width=Cm(width))
+        par.paragraph_format.space_before = Pt(6)
+        par.paragraph_format.first_line_indent = Cm(0)
+        par.add_run().add_picture(str(path), width=Cm(min(width, W)))
         cap = self.doc.add_paragraph()
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cap.paragraph_format.first_line_indent = Cm(0)
+        cap.paragraph_format.space_before = Pt(4)
         cap.paragraph_format.space_after = Pt(10)
-        self._runs(cap, f"{self.figures}-сурет – {caption}", size=11, italic=True)
+        self._runs(cap, f"{self.figures}-сурет – {caption}")
 
     def figure_placeholder(self, caption, what):
         self.figures += 1
@@ -278,7 +287,8 @@ class Report:
     def toc(self, pages=None):
         par = self.doc.add_paragraph()
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        self._runs(par, "**МАЗМҰНЫ**", size=14)
+        self._runs(par, "**МАЗМҰНЫ**")
+        par.paragraph_format.space_after = Pt(12)
         self.toc_anchor = par
         return par
 
@@ -293,12 +303,13 @@ class Report:
 
             par = Paragraph(new, anchor._parent)
             pf = par.paragraph_format
-            pf.space_after = Pt(2)
-            pf.left_indent = Cm(0 if lvl == 1 else 0.8)
-            pf.tab_stops.add_tab_stop(Cm(17), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+            pf.space_after = Pt(0)
+            pf.left_indent = Cm({1: 0, 2: 0.5, 3: 1.0}[lvl])
+            pf.first_line_indent = Cm(0)
+            pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pf.tab_stops.add_tab_stop(Cm(W), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
             r = par.add_run(f"{text}\t{pages.get(text, '')}")
-            r.font.size = Pt(12 if lvl == 1 else 11.5)
-            r.bold = lvl == 1
+            r.font.size = Pt(BODY)
             prev = par
 
     def page_numbers(self):
@@ -318,5 +329,10 @@ class Report:
                 it.text = txt
                 r._r.append(it)
 
-    def save(self, path):
+    def save(self, path, tokens=None):
+        for par in self.doc.paragraphs:
+            for r in par.runs:
+                for k, v in (tokens or {}).items():
+                    if k in r.text:
+                        r.text = r.text.replace(k, str(v))
         self.doc.save(path)
